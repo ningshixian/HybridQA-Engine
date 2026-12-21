@@ -1,8 +1,17 @@
 from __future__ import annotations
 
 import re
+from pathlib import Path
 
 _TOKEN_CHUNK_PATTERN = re.compile(r"[a-z0-9_]+|[\u4e00-\u9fff]+")
+
+
+def is_local_model_path(model_name: str) -> bool:
+    """Distinguish explicit local filesystem paths from HuggingFace Hub repo IDs."""
+    if not model_name or model_name.startswith(("/", "./", "../", "~")) or Path(model_name).exists():
+        return True
+    parts = model_name.split("/")
+    return not (len(parts) == 2 and all(parts) and not any(part in {".", ".."} for part in parts))
 
 
 def normalize_query(query: str) -> str:

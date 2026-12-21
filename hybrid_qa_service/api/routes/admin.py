@@ -3,10 +3,17 @@ from __future__ import annotations
 import json
 from typing import Annotated
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 
 from hybrid_qa_service.api.dependencies import get_app_container
-from hybrid_qa_service.api.schemas import IndexStatusData, IndexStatusResponse, RebuildRequest, RebuildResponse
+from hybrid_qa_service.api.schemas import (
+    IndexStatusData,
+    IndexStatusResponse,
+    RebuildRequest,
+    RebuildResponse,
+    SwitchIndexRequest,
+    SwitchIndexResponse,
+)
 from hybrid_qa_service.runtime import ServiceContainer
 
 router = APIRouter(prefix="/v1/admin", tags=["admin"])
@@ -34,4 +41,22 @@ def index_status(
     return IndexStatusResponse(
         status="ok",
         data=IndexStatusData.model_validate(container.registry.status()),
+    )
+
+
+@router.post("/index/switch", response_model=SwitchIndexResponse)
+def switch_index(
+    request: SwitchIndexRequest,
+    container: Annotated[ServiceContainer, Depends(get_app_container)],
+) -> SwitchIndexResponse:
+    try:
+        status_payload = container.registry.switch_version(request.target_version)
+        if request.shadow_version is not None:
+            container.registry.load_shadow(request.shadow_version or None)
+            status_payload = container.registry.status()
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    return SwitchIndexResponse(
+        status="ok",
+        data=IndexStatusData.model_validate(status_payload),
     )

@@ -1,0 +1,16 @@
+# Domain glossary for zero-hallucination acronym expansion
+terms:
+  OTA: "车辆在线系统升级（Over-The-Air 空中固件更新）"
+  SOP: "标准排查操作流程（Standard Operating Procedure）"
+  CRM: "客户关系管理档案系统"
+  SSO: "企业单点登录认证"
+  MFA: "多因素安全验证"
+  BMS: "动力电池管理系统"
+
+# Self-Query metadata extraction rules
+self_query_rules:
+  category:
+    account: ["账号", "账户", "密码", "登录", "安全中心"]
+    vehicle.ota: ["ota", "车机", "车辆升级", "系统升级"]
+    billing: ["发票", "账单", "开票", "扣费"]
+    order: ["订单", "物流", "发货", "快递"]

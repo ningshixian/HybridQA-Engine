@@ -13,11 +13,20 @@ from hybrid_qa_service.retrieval.vector_processor import VectorProcessor
 
 
 class DenseFaissIndex(BaseDenseIndex):
-    """Dense vector index backed by FAISS with pickle-free native serialization."""
+    """Dense vector index backed by FAISS with pickle-free native serialization and quantized rescoring."""
 
-    def __init__(self, vector_processor: VectorProcessor, store: InMemoryDocumentStore) -> None:
+    def __init__(
+        self,
+        vector_processor: VectorProcessor,
+        store: InMemoryDocumentStore,
+        *,
+        index_type: str = "flat_ip",
+        oversample_factor: int = 3,
+    ) -> None:
         self.vector_processor = vector_processor
         self.store = store
+        self.index_type = index_type
+        self.oversample_factor = max(1, oversample_factor)
         self._ids: list[str] = []
         self._embeddings: np.ndarray = np.zeros((0, 0), dtype=np.float32)
         self._faiss_index: Any = None
@@ -123,7 +132,17 @@ class DenseFaissIndex(BaseDenseIndex):
             self._faiss_index = None
             return
         dimension = self._embeddings.shape[1]
-        base = faiss.IndexFlatIP(dimension)
+        if self.index_type == "sq8":
+            base = faiss.IndexScalarQuantizer(dimension, faiss.ScalarQuantizer.QT_8bit, faiss.METRIC_INNER_PRODUCT)
+            base.train(self._embeddings)
+        elif self.index_type == "pq" and dimension >= 8 and len(self._ids) >= 256:
+            subquantizers = 8
+            while subquantizers > 1 and dimension % subquantizers != 0:
+                subquantizers -= 1
+            base = faiss.IndexPQ(dimension, subquantizers, 8, faiss.METRIC_INNER_PRODUCT)
+            base.train(self._embeddings)
+        else:
+            base = faiss.IndexFlatIP(dimension)
         index = faiss.IndexIDMap2(base)
         ids = np.arange(len(self._ids), dtype=np.int64)
         index.add_with_ids(self._embeddings, ids)
@@ -133,8 +152,18 @@ class DenseFaissIndex(BaseDenseIndex):
         if self._embeddings.size == 0:
             return [], []
         if self._faiss_index is not None:
-            scores, indices = self._faiss_index.search(np.asarray([query_vector], dtype=np.float32), top_k)
-            return scores[0].tolist(), indices[0].tolist()
+            is_quantized = self.index_type in {"sq8", "pq"}
+            raw_k = top_k * self.oversample_factor if is_quantized else top_k
+            fetch_k = min(len(self._ids), raw_k)
+            scores, indices = self._faiss_index.search(np.asarray([query_vector], dtype=np.float32), fetch_k)
+            cand_indices = [int(idx) for idx in indices[0].tolist() if 0 <= int(idx) < len(self._ids)]
+            if is_quantized and cand_indices:
+                # Mandatory full-precision rescoring on oversampled candidates
+                exact_scores = (self._embeddings[cand_indices] @ query_vector).tolist()
+                rescored = sorted(zip(cand_indices, exact_scores, strict=True), key=lambda pair: pair[1], reverse=True)
+                top_pairs = rescored[:top_k]
+                return [float(s) for _, s in top_pairs], [i for i, _ in top_pairs]
+            return scores[0].tolist()[:top_k], indices[0].tolist()[:top_k]
         scores = self._embeddings @ query_vector
         indices = np.argsort(scores)[::-1][:top_k]
         return scores[indices].tolist(), indices.tolist()

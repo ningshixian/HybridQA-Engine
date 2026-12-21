@@ -8,8 +8,16 @@ from hybrid_qa_service.ingestion.qa_converter import QAJsonConverter
 class KnowledgeNormalizer:
     """Converts raw source KnowledgeEvents into rule-enriched normalized events."""
 
-    def __init__(self, converter: QAJsonConverter | None = None) -> None:
+    def __init__(
+        self,
+        converter: QAJsonConverter | None = None,
+        *,
+        contextual_header_enabled: bool = False,
+        hype_enabled: bool = False,
+    ) -> None:
         self.converter = converter or QAJsonConverter()
+        self.contextual_header_enabled = contextual_header_enabled
+        self.hype_enabled = hype_enabled
 
     def normalize_event(
         self,
@@ -23,6 +31,7 @@ class KnowledgeNormalizer:
         documents = self.converter.convert_one(event.payload)
         for document in documents:
             self._apply_rules(document, active_rules)
+            self._apply_ingestion_enrichment(document)
         return [
             KnowledgeEvent(
                 doc_id=document.id,
@@ -34,6 +43,19 @@ class KnowledgeNormalizer:
             )
             for document in documents
         ]
+
+    def _apply_ingestion_enrichment(self, document: Document) -> None:
+        if self.contextual_header_enabled:
+            header = f"[{document.topic}] "
+            if not document.content.startswith(header):
+                document.content = f"{header}{document.content}"
+                document.metadata["contextual_header"] = document.topic
+        if self.hype_enabled:
+            hype_questions = [
+                f"关于{document.topic}：{document.content}",
+                f"{document.content} 具体怎么操作？",
+            ]
+            document.metadata["hypothetical_questions"] = hype_questions
 
     @staticmethod
     def _apply_rules(document: Document, rules: list[BusinessRule]) -> None:

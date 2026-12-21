@@ -83,4 +83,7 @@ class QueryAuditLogORM(Base):
     response_json: Mapped[dict] = mapped_column("response", JSON)
     cache_hit: Mapped[bool] = mapped_column(Boolean, default=False)
     latency_ms: Mapped[float] = mapped_column(Float, default=0.0)
+    route_name: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    calibrated_prob: Mapped[float | None] = mapped_column(Float, nullable=True)
+    router_tier: Mapped[str | None] = mapped_column(String(32), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

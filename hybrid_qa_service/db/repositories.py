@@ -88,9 +88,7 @@ class RetrievalDocumentRepository(_BaseRepository):
 class BusinessRuleRepository(_BaseRepository):
     def list_active(self) -> list[BusinessRule]:
         with session_scope(self._session_factory) as session:
-            rules = session.scalars(
-                select(BusinessRuleORM).where(BusinessRuleORM.is_active.is_(True))
-            ).all()
+            rules = session.scalars(select(BusinessRuleORM).where(BusinessRuleORM.is_active.is_(True))).all()
             return [
                 BusinessRule(
                     id=str(rule.id),
@@ -146,6 +144,9 @@ class QueryAuditRepository(_BaseRepository):
         response: dict,
         cache_hit: bool,
         latency_ms: float,
+        route_name: str | None = None,
+        calibrated_prob: float | None = None,
+        router_tier: str | None = None,
     ) -> None:
         with session_scope(self._session_factory) as session:
             session.add(
@@ -157,6 +158,9 @@ class QueryAuditRepository(_BaseRepository):
                     response_json=response,
                     cache_hit=cache_hit,
                     latency_ms=latency_ms,
+                    route_name=route_name,
+                    calibrated_prob=calibrated_prob,
+                    router_tier=router_tier,
                     created_at=utc_now(),
                 )
             )

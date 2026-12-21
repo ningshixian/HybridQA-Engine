@@ -126,8 +126,7 @@ class QAJsonConverter:
         )
         variants = [_QuestionVariant(content=str(item["standard_question"]), is_main=True)]
         variants.extend(
-            _QuestionVariant(content=str(similar), is_main=False)
-            for similar in item.get("similar_questions", [])
+            _QuestionVariant(content=str(similar), is_main=False) for similar in item.get("similar_questions", [])
         )
         return self._expand_variants(
             qa_group_id=qa_group_id,
@@ -145,9 +144,7 @@ class QAJsonConverter:
         topic = str(item.get("category_all_name", "general"))
         answer_items = item.get("answer_content_list", [])
         answer_text = "\n".join(
-            str(answer.get("answer_content", ""))
-            for answer in answer_items
-            if answer.get("answer_content")
+            str(answer.get("answer_content", "")) for answer in answer_items if answer.get("answer_content")
         )
         status = int(item.get("status", 1))
         main_active = status == 1 and int(item.get("is_delete", 0)) == 0

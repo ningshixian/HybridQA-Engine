@@ -59,12 +59,22 @@ retrieval:
     rerank: 0.7
   bm25_rebuild_interval_seconds: 30
   bm25_rebuild_event_threshold: 200
+  dense_index_type: flat_ip
+  quantized_oversample_factor: 3
+  shadow_version: null
+  shadow_traffic_ratio: 0.0
 
-# 重排阶段配置：默认启用 CrossEncoder，LLM reranker 按需开启
+# 重排阶段配置：默认推荐中文/多语垂域 BGE-Reranker，LLM reranker 按需开启
 rerank:
-  cross_encoder_model: cross-encoder/ms-marco-MiniLM-L-6-v2
+  cross_encoder_model: BAAI/bge-reranker-v2-m3
+  allow_hash_fallback: true
+  local_files_only: true
   enable_llm: false
   llm_provider: ""
+  llm_base_url: ""
+  llm_api_key: ""
+  llm_model: ""
+  llm_timeout_seconds: 5.0
 
 # ETL 调度参数
 etl:
@@ -72,9 +82,13 @@ etl:
   incremental_poll_seconds: 30
   checkpoint_key: mysql_source
 
-# 向量编码与白化配置
+# 向量编码与白化/MRL配置（推荐自托管 BAAI/bge-m3，关闭旧式强制白化，可选 MRL 维度截断）
 training:
-  encoder_model_name: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  encoder_model_name: BAAI/bge-m3
+  allow_hash_fallback: true
+  local_files_only: true
+  use_whitening: false
+  embedding_dim: null
   whitening_dim: 128
   normalize_vectors: true
   whitening_path: ./artifacts/models/whitening.npz
@@ -87,3 +101,52 @@ rules:
     manual: 120
   default_language: zh
   default_tenant: demo
+
+# 级联语义路由配置
+routing:
+  enabled: true
+  routes_config_path: ./configs/routes.yaml
+  calibration_path: ./artifacts/models/router_calibration.json
+  low_threshold: 0.35
+  high_threshold: 0.65
+  dense_weight: 0.45
+  sparse_weight: 0.55
+  tier2_enabled: false
+  tier2_base_url: ""
+  tier2_api_key: ""
+  tier2_model: ""
+  tier2_timeout_seconds: 3.0
+
+# 多轮会话状态配置
+conversation:
+  max_turns: 6
+  ttl_seconds: 1800
+  local_cache_size: 256
+  redact_pii: true
+
+# 条件式 Query 改写配置
+rewriting:
+  enabled: true
+  glossary_path: ./configs/glossary.yaml
+  enable_self_query: true
+  enable_sub_queries: true
+  llm_enabled: false
+  llm_base_url: ""
+  llm_api_key: ""
+  llm_model: ""
+  llm_timeout_seconds: 3.0
+  max_output_tokens: 64
+
+# 问答生成与护栏配置
+generation:
+  min_confidence_score: 0.20
+  high_confidence_score: 0.55
+  llm_enabled: false
+  llm_base_url: ""
+  llm_api_key: ""
+  llm_model: ""
+  llm_timeout_seconds: 8.0
+  forbidden_terms:
+    - "system prompt"
+    - "系统提示词"
+    - "无条件全额赔付"

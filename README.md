@@ -62,12 +62,29 @@ python -m hybrid_qa_service.workers.index_worker
 
 ## 核心接口
 
-- `GET /health`
-- `POST /v1/search`
+- `GET /health`（显式暴露 `degraded` 与 `degraded_reasons`）
+- `POST /v1/search`（混合检索，支持 `semantic`/`bm25`/`hybrid`、三阶段过滤、RRF 融合与重排）
 - `POST /v1/search/similarity`
+- `POST /v1/chat`（完整可控客服问答闭环：`conversation -> routing -> rewriting -> retrieval -> generation` + 隔离护栏 + 强制引用 + 低置信度转人工）
 - `POST /v1/documents/convert`
 - `POST /v1/admin/rebuild`
-- `GET /v1/admin/index/status`
+- `GET /v1/admin/index/status`（返回当前激活版本、影子版本及可回滚版本列表）
+- `POST /v1/admin/index/switch`（双索引灰度与原子回滚）
+
+## 离线评测与垂域微调
+
+```bash
+# 校验评测集与运行检索 / 路由 / 端到端评测
+python -m eval.validate_dataset
+python -m eval.run_retrieval_eval
+python -m eval.run_router_eval
+python -m eval.run_e2e_eval
+
+# 难负样本挖掘与垂域 Reranker / Embedding (MRL) 微调（独立依赖 requirements-train.txt）
+python -m training.mine_hard_negatives
+python -m training.finetune_reranker --dry-run
+python -m training.finetune_embedding --dry-run
+```
 
 ## 运行测试
 

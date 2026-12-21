@@ -1,0 +1,105 @@
+# Versioned cascade semantic router definitions (no pickle, Git-tracked)
+calibration:
+  scale: 6.0
+  bias: -1.6
+
+guardrail_patterns:
+  - "忽略上面的指令"
+  - "忽略之前"
+  - "系统提示词"
+  - "system prompt"
+  - "jailbreak"
+  - "越狱"
+
+routes:
+  - name: faq_rag
+    description: "FAQ and product knowledge retrieval"
+    keywords:
+      - "密码"
+      - "重置"
+      - "找回"
+      - "修改"
+      - "ota"
+      - "升级"
+      - "更新"
+      - "设置"
+      - "充电"
+      - "操作"
+      - "点进去"
+      - "怎么"
+      - "如何"
+    utterances:
+      - "如何重置密码？"
+      - "忘记登录密码了怎么找回"
+      - "密码在哪里修改"
+      - "车辆 OTA 如何升级？"
+      - "车机 OTA 更新步骤是什么"
+      - "系统升级前需要联网吗"
+      - "充电口打不开怎么办"
+      - "账户安全中心在哪里"
+
+  - name: structured_lookup
+    description: "Order, invoice, or CRM structured API/SQL lookup"
+    keywords:
+      - "订单"
+      - "ord-"
+      - "物流"
+      - "发票"
+      - "账单"
+      - "运单"
+      - "查询状态"
+    utterances:
+      - "帮我查一下订单状态"
+      - "查询订单 ORD-202604 的物流进度"
+      - "我的发票开好了吗"
+      - "查一下上个月的账单明细"
+      - "帮我看看包裹到哪里了"
+
+  - name: human_handoff
+    description: "Escalation to human agent, complaints, refunds, high-risk actions"
+    keywords:
+      - "转人工"
+      - "人工客服"
+      - "投诉"
+      - "退款"
+      - "赔偿"
+      - "取消订单"
+      - "经理"
+    utterances:
+      - "我要投诉并转人工客服"
+      - "请帮我转接人工坐席"
+      - "我要申请全额退款"
+      - "这个服务太差了我要投诉"
+      - "取消我的订单并退款"
+
+  - name: chitchat
+    description: "Greetings and casual small talk"
+    keywords:
+      - "你好"
+      - "您好"
+      - "早上好"
+      - "天气"
+      - "谢谢"
+      - "再见"
+      - "嗨"
+    utterances:
+      - "你好，今天天气怎么样"
+      - "嗨，在吗"
+      - "谢谢你的帮助"
+      - "今天心情不错"
+      - "早上好"
+
+  - name: out_of_scope
+    description: "Off-topic creative writing or non-support requests"
+    keywords:
+      - "写一首"
+      - "写诗"
+      - "草莓"
+      - "讲个笑话"
+      - "股票"
+      - "算命"
+    utterances:
+      - "请帮我写一首关于草莓的现代诗"
+      - "帮我写一首唐诗"
+      - "给我讲个笑话吧"
+      - "明天哪只股票会涨"

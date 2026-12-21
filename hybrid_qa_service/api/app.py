@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from hybrid_qa_service.api.routes import admin_router, documents_router, health_router, search_router
+from hybrid_qa_service.api.routes import admin_router, chat_router, documents_router, health_router, search_router
 from hybrid_qa_service.core.config import get_settings
 from hybrid_qa_service.runtime import ServiceContainer, get_container
 
@@ -41,6 +41,7 @@ def create_app(container: ServiceContainer | None = None) -> FastAPI:
     )
     app.include_router(health_router)
     app.include_router(search_router)
+    app.include_router(chat_router)
     app.include_router(documents_router)
     app.include_router(admin_router)
     return app

@@ -3,7 +3,13 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import Any, Iterator, Protocol
 
-from hybrid_qa_service.core.models import Document, SearchHit
+from hybrid_qa_service.core.models import (
+    ConversationState,
+    Document,
+    RewriteResult,
+    RouteDecision,
+    SearchHit,
+)
 
 
 class EventBus(Protocol):
@@ -12,6 +18,42 @@ class EventBus(Protocol):
     def publish(self, topic: str, event: Any) -> None: ...
 
     def consume(self, topic: str, group_id: str | None = None) -> Iterator[Any]: ...
+
+
+class TextEncoder(Protocol):
+    """Minimal text encoding contract shared across retrieval and routing layers."""
+
+    def encode_documents(self, texts: list[str]) -> Any: ...
+
+
+class QueryRouter(Protocol):
+    """Contract for cascade semantic/intent routing."""
+
+    def route(
+        self,
+        query: str,
+        history: list[dict[str, str]] | None = None,
+    ) -> RouteDecision: ...
+
+
+class ConversationManager(Protocol):
+    """Contract for managing multi-turn session state."""
+
+    def get_state(self, session_id: str) -> ConversationState: ...
+
+    def append_turn(self, session_id: str, role: str, content: str) -> ConversationState: ...
+
+    def clear(self, session_id: str) -> None: ...
+
+
+class QueryRewriter(Protocol):
+    """Contract for conditional multi-turn / glossary / self-query rewriting."""
+
+    def rewrite(
+        self,
+        query: str,
+        history: list[dict[str, str]] | None = None,
+    ) -> RewriteResult: ...
 
 
 class BaseReranker(ABC):

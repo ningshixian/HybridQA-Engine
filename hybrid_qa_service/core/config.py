@@ -102,12 +102,22 @@ class RetrievalSection(BaseModel):
     final_score_weights: dict[str, float]
     bm25_rebuild_interval_seconds: int = 30
     bm25_rebuild_event_threshold: int = 200
+    dense_index_type: Literal["flat_ip", "sq8", "pq"] = "flat_ip"
+    quantized_oversample_factor: int = 3
+    shadow_version: str | None = None
+    shadow_traffic_ratio: float = 0.0
 
 
 class RerankSection(BaseModel):
     cross_encoder_model: str
+    allow_hash_fallback: bool = True
+    local_files_only: bool = True
     enable_llm: bool = False
     llm_provider: str = ""
+    llm_base_url: str = ""
+    llm_api_key: str = ""
+    llm_model: str = ""
+    llm_timeout_seconds: float = 5.0
 
 
 class ETLSection(BaseModel):
@@ -118,6 +128,10 @@ class ETLSection(BaseModel):
 
 class TrainingSection(BaseModel):
     encoder_model_name: str
+    allow_hash_fallback: bool = True
+    local_files_only: bool = True
+    use_whitening: bool = False
+    embedding_dim: int | None = None
     whitening_dim: int = 128
     normalize_vectors: bool = True
     whitening_path: str
@@ -127,6 +141,52 @@ class RulesSection(BaseModel):
     source_priority: dict[str, int] = Field(default_factory=dict)
     default_language: str = "zh"
     default_tenant: str = "default"
+
+
+class RoutingSection(BaseModel):
+    enabled: bool = True
+    routes_config_path: str = "./configs/routes.yaml"
+    calibration_path: str = "./artifacts/models/router_calibration.json"
+    low_threshold: float = 0.35
+    high_threshold: float = 0.65
+    dense_weight: float = 0.45
+    sparse_weight: float = 0.55
+    tier2_enabled: bool = False
+    tier2_base_url: str = ""
+    tier2_api_key: str = ""
+    tier2_model: str = ""
+    tier2_timeout_seconds: float = 3.0
+
+
+class ConversationSection(BaseModel):
+    max_turns: int = 6
+    ttl_seconds: int = 1800
+    local_cache_size: int = 256
+    redact_pii: bool = True
+
+
+class RewritingSection(BaseModel):
+    enabled: bool = True
+    glossary_path: str = "./configs/glossary.yaml"
+    enable_self_query: bool = True
+    enable_sub_queries: bool = True
+    llm_enabled: bool = False
+    llm_base_url: str = ""
+    llm_api_key: str = ""
+    llm_model: str = ""
+    llm_timeout_seconds: float = 3.0
+    max_output_tokens: int = 64
+
+
+class GenerationSection(BaseModel):
+    min_confidence_score: float = 0.20
+    high_confidence_score: float = 0.55
+    llm_enabled: bool = False
+    llm_base_url: str = ""
+    llm_api_key: str = ""
+    llm_model: str = ""
+    llm_timeout_seconds: float = 8.0
+    forbidden_terms: list[str] = Field(default_factory=list)
 
 
 class Settings(BaseModel):
@@ -142,6 +202,10 @@ class Settings(BaseModel):
     etl: ETLSection
     training: TrainingSection
     rules: RulesSection
+    routing: RoutingSection = Field(default_factory=RoutingSection)
+    conversation: ConversationSection = Field(default_factory=ConversationSection)
+    rewriting: RewritingSection = Field(default_factory=RewritingSection)
+    generation: GenerationSection = Field(default_factory=GenerationSection)
 
     @property
     def root_dir(self) -> Path:

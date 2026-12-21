@@ -3,7 +3,10 @@ from hybrid_qa_service.api.schemas.admin import (
     IndexStatusResponse,
     RebuildRequest,
     RebuildResponse,
+    SwitchIndexRequest,
+    SwitchIndexResponse,
 )
+from hybrid_qa_service.api.schemas.chat import ChatRequest, ChatResponse, CitationItem, RouteDecisionItem
 from hybrid_qa_service.api.schemas.common import HealthResponse
 from hybrid_qa_service.api.schemas.documents import ConvertDocumentsRequest, ConvertDocumentsResponse
 from hybrid_qa_service.api.schemas.search import (
@@ -29,4 +32,10 @@ __all__ = [
     "SimilarityHit",
     "SimilarityRequest",
     "SimilarityResponse",
+    "ChatRequest",
+    "ChatResponse",
+    "CitationItem",
+    "RouteDecisionItem",
+    "SwitchIndexRequest",
+    "SwitchIndexResponse",
 ]

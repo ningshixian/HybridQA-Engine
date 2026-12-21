@@ -1,12 +1,15 @@
 from __future__ import annotations
 
 import hashlib
+import logging
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 
-from hybrid_qa_service.core.text import tokenize_text
+from hybrid_qa_service.core.text import is_local_model_path, tokenize_text
+
+logger = logging.getLogger(__name__)
 
 
 class VectorProcessor:
@@ -17,39 +20,68 @@ class VectorProcessor:
         model_name: str,
         whitening_dim: int = 128,
         normalize_vectors: bool = True,
+        *,
+        allow_hash_fallback: bool = True,
+        local_files_only: bool = True,
+        use_whitening: bool = False,
+        embedding_dim: int | None = None,
     ) -> None:
         self.model_name = model_name
         self.whitening_dim = whitening_dim
         self.normalize_vectors = normalize_vectors
+        self.allow_hash_fallback = allow_hash_fallback
+        self.local_files_only = local_files_only
+        self.use_whitening = use_whitening
+        self.embedding_dim = embedding_dim
         self._model: Any = None
         self.kernel: np.ndarray | None = None
         self.bias: np.ndarray | None = None
+        self.degraded: bool = False
+        self.degraded_reason: str | None = None
+
+    def _mark_degraded(self, reason: str) -> None:
+        if not self.degraded:
+            logger.warning("VectorProcessor degraded: %s", reason)
+        self.degraded = True
+        self.degraded_reason = reason
 
     def encode_raw(self, texts: list[str]) -> np.ndarray:
         """Encode texts into raw dense vectors prior to whitening or normalization."""
         if not texts:
             return np.zeros((0, 0), dtype=np.float32)
-        model_path = Path(self.model_name)
-        if not model_path.exists():
+        is_local = is_local_model_path(self.model_name)
+        model_path = Path(self.model_name).expanduser()
+        if is_local and not model_path.exists():
+            reason = f"embedding_local_path_missing:{self.model_name}"
+            if not self.allow_hash_fallback:
+                raise RuntimeError(f"Embedding model local path does not exist: {self.model_name}")
+            self._mark_degraded(reason)
             return np.vstack([self._fallback_embedding(text) for text in texts])
         try:
             from sentence_transformers import SentenceTransformer
 
             if self._model is None:
-                self._model = SentenceTransformer(self.model_name)
+                load_target = str(model_path) if is_local else self.model_name
+                self._model = SentenceTransformer(load_target, local_files_only=self.local_files_only)
             model = self._model
             vectors = model.encode(texts, show_progress_bar=False)
             return np.asarray(vectors, dtype=np.float32)
-        except Exception:
+        except Exception as exc:
+            reason = f"embedding_load_failed:{self.model_name}:{type(exc).__name__}"
+            if not self.allow_hash_fallback:
+                raise RuntimeError(f"Failed to load embedding model '{self.model_name}': {exc}") from exc
+            self._mark_degraded(reason)
             return np.vstack([self._fallback_embedding(text) for text in texts])
 
     def transform_and_normalize(self, raw_vectors: np.ndarray) -> np.ndarray:
-        """Apply fitted whitening and L2 normalization to raw embeddings."""
+        """Apply optional whitening, Matryoshka (MRL) truncation, and L2 normalization."""
         if raw_vectors.size == 0:
             return np.zeros((0, 0), dtype=np.float32)
         vectors = raw_vectors
         if self.kernel is not None and self.bias is not None:
             vectors = self.transform_whitening(vectors)
+        if self.embedding_dim is not None and 0 < self.embedding_dim < vectors.shape[1]:
+            vectors = vectors[:, : self.embedding_dim]
         if self.normalize_vectors:
             vectors = self.normalize(vectors)
         return vectors.astype(np.float32)
@@ -91,11 +123,7 @@ class VectorProcessor:
         """Persist whitening parameters using pickle-free NPZ format."""
         target = Path(path)
         target.parent.mkdir(parents=True, exist_ok=True)
-        kernel = (
-            self.kernel.astype(np.float32)
-            if self.kernel is not None
-            else np.zeros((0, 0), dtype=np.float32)
-        )
+        kernel = self.kernel.astype(np.float32) if self.kernel is not None else np.zeros((0, 0), dtype=np.float32)
         bias = self.bias.astype(np.float32) if self.bias is not None else np.zeros((0, 0), dtype=np.float32)
         with target.open("wb") as handle:
             np.savez(handle, kernel=kernel, bias=bias)

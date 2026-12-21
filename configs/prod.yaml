@@ -6,3 +6,11 @@ kafka:
 
 pathway:
   enabled: true
+
+training:
+  allow_hash_fallback: false
+  local_files_only: false
+
+rerank:
+  allow_hash_fallback: false
+  local_files_only: false

@@ -59,15 +59,13 @@ def fuse_hits(
     if strategy == "relative_score":
         dense_ids = list(dense_map.keys())
         dense_raw = [
-            _extract_retriever_score(dense_map[doc_id][1], dense_map[doc_id][1].dense_score)
-            for doc_id in dense_ids
+            _extract_retriever_score(dense_map[doc_id][1], dense_map[doc_id][1].dense_score) for doc_id in dense_ids
         ]
         dense_norm = dict(zip(dense_ids, _min_max_normalize(dense_raw), strict=True))
 
         bm25_ids = list(bm25_map.keys())
         bm25_raw = [
-            _extract_retriever_score(bm25_map[doc_id][1], bm25_map[doc_id][1].bm25_score)
-            for doc_id in bm25_ids
+            _extract_retriever_score(bm25_map[doc_id][1], bm25_map[doc_id][1].bm25_score) for doc_id in bm25_ids
         ]
         bm25_norm = dict(zip(bm25_ids, _min_max_normalize(bm25_raw), strict=True))
 

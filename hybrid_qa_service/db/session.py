@@ -5,7 +5,7 @@ from contextlib import contextmanager
 from functools import lru_cache
 from pathlib import Path
 
-from sqlalchemy import Engine, create_engine
+from sqlalchemy import Engine, create_engine, inspect, text
 from sqlalchemy.orm import Session, sessionmaker
 
 from hybrid_qa_service.core.config import Settings, get_settings
@@ -60,6 +60,25 @@ def session_scope(session_factory: sessionmaker[Session] | None = None) -> Itera
         raise
     finally:
         session.close()
+
+
+def ensure_audit_routing_columns(engine: Engine) -> None:
+    """Backfill Phase 2 routing audit columns on pre-existing local SQLite/SQL tables."""
+    inspector = inspect(engine)
+    if "query_audit_logs" not in inspector.get_table_names():
+        return
+    existing = {col["name"] for col in inspector.get_columns("query_audit_logs")}
+    missing_ddls = {
+        "route_name": "ALTER TABLE query_audit_logs ADD COLUMN route_name VARCHAR(64)",
+        "calibrated_prob": "ALTER TABLE query_audit_logs ADD COLUMN calibrated_prob FLOAT",
+        "router_tier": "ALTER TABLE query_audit_logs ADD COLUMN router_tier VARCHAR(32)",
+    }
+    to_run = [ddl for col, ddl in missing_ddls.items() if col not in existing]
+    if not to_run:
+        return
+    with engine.begin() as conn:
+        for ddl in to_run:
+            conn.execute(text(ddl))
 
 
 def reset_db_caches() -> None:

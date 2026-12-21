@@ -118,6 +118,98 @@ class BusinessRule:
 
 
 @dataclass
+class RouteDecision:
+    route_name: str | None
+    confidence: float
+    calibrated_prob: float
+    router_tier: str
+    fallback_reason: str | None = None
+    scores: dict[str, float] = field(default_factory=dict)
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass
+class ConversationTurn:
+    role: str
+    content: str
+    created_at: str = field(default_factory=lambda: utc_now().isoformat())
+
+
+@dataclass
+class ConversationState:
+    session_id: str
+    turns: list[ConversationTurn] = field(default_factory=list)
+    summary: str = ""
+    updated_at: str = field(default_factory=lambda: utc_now().isoformat())
+
+    def to_history_dicts(self) -> list[dict[str, str]]:
+        return [{"role": turn.role, "content": turn.content} for turn in self.turns]
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+    @classmethod
+    def from_dict(cls, payload: dict[str, Any]) -> ConversationState:
+        turns = [ConversationTurn(**item) for item in payload.get("turns", [])]
+        return cls(
+            session_id=str(payload["session_id"]),
+            turns=turns,
+            summary=str(payload.get("summary", "")),
+            updated_at=str(payload.get("updated_at", utc_now().isoformat())),
+        )
+
+
+@dataclass
+class RewriteResult:
+    original_query: str
+    rewritten_query: str
+    skipped: bool
+    reasons: list[str] = field(default_factory=list)
+    glossary_hits: dict[str, str] = field(default_factory=dict)
+    extracted_filters: dict[str, Any] = field(default_factory=dict)
+    sub_queries: list[str] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass
+class Citation:
+    doc_id: str
+    title: str
+    source: str
+    score: float
+    qa_group_id: str | None = None
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass
+class GenerationResult:
+    answer: str
+    citations: list[Citation] = field(default_factory=list)
+    confidence_level: str = "low"
+    escalated: bool = False
+    escalation_reason: str | None = None
+    guardrail_triggered: bool = False
+    guardrail_reason: str | None = None
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "answer": self.answer,
+            "citations": [c.to_dict() for c in self.citations],
+            "confidence_level": self.confidence_level,
+            "escalated": self.escalated,
+            "escalation_reason": self.escalation_reason,
+            "guardrail_triggered": self.guardrail_triggered,
+            "guardrail_reason": self.guardrail_reason,
+        }
+
+
+@dataclass
 class QueryAuditEntry:
     query: str
     mode: SearchMode
@@ -126,6 +218,9 @@ class QueryAuditEntry:
     response_payload: dict[str, Any]
     cache_hit: bool
     latency_ms: float = 0.0
+    route_name: str | None = None
+    calibrated_prob: float | None = None
+    router_tier: str | None = None
     created_at: datetime = field(default_factory=utc_now)
 
     def to_json(self) -> str:

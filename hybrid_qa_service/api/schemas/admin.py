@@ -17,10 +17,22 @@ class RebuildResponse(BaseModel):
 
 class IndexStatusData(BaseModel):
     index_version: str
+    shadow_version: str | None = None
+    available_versions: list[str] = Field(default_factory=list)
     document_count: int
     manifest_path: str
 
 
 class IndexStatusResponse(BaseModel):
+    status: str = Field(default="ok")
+    data: IndexStatusData
+
+
+class SwitchIndexRequest(BaseModel):
+    target_version: str
+    shadow_version: str | None = None
+
+
+class SwitchIndexResponse(BaseModel):
     status: str = Field(default="ok")
     data: IndexStatusData

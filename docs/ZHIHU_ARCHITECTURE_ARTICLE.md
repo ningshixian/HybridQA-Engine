@@ -2,7 +2,7 @@
 
 > 写在前面：很多人做 RAG / 智能客服项目，做到「FAISS + BM25 + CrossEncoder + FastAPI」就停住了。这套经典三段式在 2023–2024 年很能打，但放到 2026 年的真实业务和面试里，往往会暴露出一堆硬伤——没有意图路由和拒识、多轮指代一问就垮、模型路径配错静默降级、检索文档暗藏提示词注入、系统只会“查 FAQ”却干不了查单/建工单/转人工的活，更别提量化评测。
 >
-> 最近我把手里的一套企业级混合检索服务（`hybrid-qa-service`）和上层多专家客服编排系统（`Intelligent_Customer_Agent`）做了一次彻底的体系化升级与打通。本文不贴大段代码，重点聊聊这套系统的**整体框架、关键技术取舍、安全护栏以及落地时踩过的几个真实工程坑**。
+> 最近我把手里的一套企业级混合检索服务（`HybridQA-Engine`）和上层多专家客服编排系统（`Intelligent_Customer_Agent`）做了一次彻底的体系化升级与打通。本文不贴大段代码，重点聊聊这套系统的**整体框架、关键技术取舍、安全护栏以及落地时踩过的几个真实工程坑**。
 
 ---
 
@@ -38,7 +38,7 @@ flowchart TB
 
     Client -.HTTP /v1/search 或 /v1/chat.-> CoreService
 
-    subgraph CoreService["底层：可控 RAG 与混合检索微服务 (hybrid-qa-service)"]
+    subgraph CoreService["底层：混合检索与可控问答引擎 (HybridQA-Engine)"]
         Conv[会话状态层<br/>Redis+LRU / 滑动窗口 / PII脱敏] --> Router[级联语义路由<br/>Tier1 毫秒级校准 + Tier2 灰区裁决]
         Router -->|越权 / 离题 / 未知| GuardBlock[护栏拦截 / 显式拒答转人工]
         Router -->|知识问答| Rewrite[条件式 Query 改写<br/>Skip Gate / 指代消解 / 术语表 / Self-Query]

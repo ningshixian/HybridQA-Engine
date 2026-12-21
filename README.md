@@ -1,39 +1,42 @@
-# Hybrid QA Service
+# HybridQA-Engine
 
-这是一个基于 BERT、FAISS 和 BM25 的混合检索问答系统，提供 FastAPI 服务接口，并集成 MySQL ETL、Kafka 事件总线、Pathway 归一化处理钩子、Redis 缓存以及 PostgreSQL 规范化存储。
+面向企业客服与 FAQ 知识库场景的**生产级混合检索与可控问答引擎**。系统在扎实的数据同步与双路混合检索底座之上，补齐了**毫秒级级联语义路由（含概率校准与拒识）、多轮会话与条件式 Query 改写、防注入隔离与低置信度转人工护栏、双索引灰度回滚以及离线评测与垂域微调闭环**；既可独立对外提供 `/v1/search` 与 `/v1/chat` 服务，也可作为底层知识问答引擎接入上层客服 Agent 系统（如 `Intelligent_Customer_Agent`）。
 
-> 参考 [ai_semantic-retrieval-framework](https://github.com/ningshixian/ai_semantic-retrieval-framework) 的接口分层、[fastapi-semantic-retrieval](https://github.com/ningshixian/fastapi-semantic-retrieval) 的 FAQ/更新思路，以及 [UNIQA](https://github.com/ningshixian/UNIQA) 的 Document/过滤/检索组件设计。codex 完成重构！
->
-> 主链路固定为：MySQL 全量初始化/增量轮询 -> Kafka 原始事件 -> Pathway 归一化与规则合流 -> PostgreSQL 规范化文档表 -> index_worker 维护 FAISS/BM25 -> FastAPI 查询服务做缓存、过滤、融合、重排。
+> 参考 [ai_semantic-retrieval-framework](https://github.com/ningshixian/ai_semantic-retrieval-framework) 的接口分层、[fastapi-semantic-retrieval](https://github.com/ningshixian/fastapi-semantic-retrieval) 的 FAQ/更新思路，以及 [UNIQA](https://github.com/ningshixian/UNIQA) 的 Document/过滤/检索组件设计。
 
 ## 项目特点
 
-- 支持 `semantic`、`bm25`、`hybrid` 三种检索模式
-- 通过分层 YAML 配置驱动运行时行为
-- 提供 MySQL 全量初始化与增量轮询 ETL Worker
-- 使用 Kafka 传递原始事件和归一化事件
-- 支持 Pathway Worker，并保留纯 Python 回退实现
-- 使用 FAISS 构建稠密向量索引，使用 BM25 构建稀疏索引
-- 默认使用 CrossEncoder 做重排，并预留 LLM reranker 扩展位
-- 支持多阶段 Metadata 过滤与优先级规则增强
-- Redis 主缓存 + 本地 LRU 兜底缓存
-- 基于 SQLAlchemy + Alembic 管理数据库模型与迁移
+- **数据同步与规则归一化**：MySQL 全量初始化与 `(updated_at, id)` 游标增量轮询 ETL、Kafka 原始/归一化事件总线、Pathway Worker（含纯 Python 回退）与动态业务规则叠加，写入 PostgreSQL 规范化存储
+- **双路混合检索与重排基座**：支持 `semantic`、`bm25`、`hybrid` 三种模式；FAISS 稠密向量检索（可选 **MRL 维度截断**及 `sq8`/`pq` 量化过采样全精度重打分）+ `bm25s` 稀疏微批索引，默认 **Weighted RRF** 无量纲融合，配合 CrossEncoder / OpenAI-compatible LLM 重排与三阶段 Metadata 过滤
+- **显式降级与原子快照灰度**：`allow_hash_fallback` 区分开发/生产环境（生产 fail-fast，开发在 `/health` 与响应体暴露 `degraded`）；无 `pickle` + SHA-256 校验的 `manifest.json` 原子快照，支持 `shadow_version` 双索引流量镜像与一键原子回滚
+- **级联语义路由与拒识**：Tier 1 毫秒级混合语义路由（支持 `fit()` 概率校准与 JSON 持久化）+ Tier 2 灰区兜底裁决，显式输出 `None` 拒识分支，并扩展路由审计字段与 Alembic 迁移
+- **多轮会话与条件式 Query 改写**：Redis 主存 + 本地 LRU/TTL 兜底的滑动窗口会话管理（含手机号/邮箱/身份证 PII 脱敏）；条件式改写支持清晰单轮 **Skip Gate**、多轮指代消解、垂域术语表展开、Self-Query 过滤器抽取与复合多子问 RRF 融合
+- **可控问答闭环与安全护栏**：`POST /v1/chat` 串联全链路；采用 `<untrusted_context>` 检索文档隔离防间接提示词注入、强制 `doc_id` 引用、输出禁词校验，以及低置信度拒答与转人工标记（`escalated`）
+- **离线评测与垂域微调管线**：内置检索（`Recall@K`/`MRR@10`/`NDCG@10`）、路由（`Macro-F1`/拒识召回）与端到端轨迹评测脚本，以及独立依赖的难负样本挖掘、Reranker 与 MRL Embedding 微调管线
+- **可机检分层架构与缓存防脏读**：Redis 主缓存 + 本地 LRU 兜底缓存（绑定 `index_version` 自动失效）；AST 架构边界测试强制约束各子系统零交叉导入、全图无循环依赖与零 `pickle`
 
 ## 目录结构
 
 ```text
-hybrid-qa-service/
+HybridQA-Engine/
 ├── hybrid_qa_service/
-│   ├── api/
-│   ├── core/
-│   ├── db/
-│   ├── ingestion/
-│   ├── retrieval/
-│   └── workers/
-├── configs/
-├── data/
-├── scripts/
-└── tests/
+│   ├── api/            # FastAPI 路由与 Schema（/health, /v1/search, /v1/chat, /v1/admin/*）
+│   ├── conversation/   # 多轮会话状态存储与 PII 脱敏
+│   ├── core/           # 配置、领域模型、Protocol 契约、文本与公共 LLM 工具
+│   ├── db/             # SQLAlchemy 模型、仓储层与 Alembic 迁移
+│   ├── generation/     # 隔离提示词护栏与强制引用可控生成
+│   ├── ingestion/      # MySQL ETL、Kafka 事件总线、QA 转换与归一化
+│   ├── retrieval/      # FAISS、bm25s、融合、过滤、重排、缓存与原子快照
+│   ├── rewriting/      # 条件式 Query 改写、术语表与 Self-Query
+│   ├── routing/        # 级联语义路由与概率校准
+│   └── workers/        # 后台 ETL / Pathway / 索引 Worker
+├── configs/            # 分层 YAML 配置、路由定义与垂域术语表
+├── data/               # 演示 FAQ 数据与初始化 SQL
+├── docs/               # 架构设计、ADR 与技术文档
+├── eval/               # 离线检索 / 路由 / 端到端评测套件
+├── training/           # 难负样本挖掘与垂域微调脚本
+├── scripts/            # 启动与数据初始化脚本
+└── tests/              # 单元测试、集成测试与 AST 架构边界门禁
 ```
 
 ## 快速开始
@@ -95,9 +98,13 @@ pytest tests/integration -q
 
 ## 处理链路说明
 
-系统主链路如下：
+系统包含两条主链路：
 
-1. `etl_worker` 从 MySQL 拉取 FAQ/知识条目，生成原始 Kafka 事件。
-2. `pathway_worker` 消费原始事件并做标准化、规则合流，然后写入 PostgreSQL 并发送归一化事件。
-3. `index_worker` 消费归一化事件，维护 FAISS/BM25 索引及版本化快照。
-4. FastAPI 查询服务加载最新索引，执行召回、过滤、融合、重排和缓存命中返回。
+**1. 离线/准实时数据同步与索引链路**
+1. `etl_worker` 从 MySQL 拉取 FAQ/知识条目（全量 + 联合游标增量），生成原始 Kafka 事件。
+2. `pathway_worker` 消费原始事件并做结构归一化、业务规则合流，写入 PostgreSQL 并发送归一化事件。
+3. `index_worker` 消费归一化事件，维护 FAISS/`bm25s` 索引并原子发布无 `pickle`、带 SHA-256 校验的版本化快照（支持双索引灰度与回滚）。
+
+**2. 在线检索与可控问答链路**
+1. **`/v1/search`**：查询归一化 → 版本化双级缓存（Redis + LRU）→ FAISS + `bm25s` 双路召回 → Weighted RRF 融合 → 三阶段过滤（DSL/有效期/优先级）→ CrossEncoder / LLM 重排。
+2. **`/v1/chat`**：会话窗口加载（PII 脱敏）→ 级联语义路由（Tier 1 概率校准 + Tier 2 灰区裁决 + `None` 拒识）→ 条件式 Query 改写（Skip Gate / 指代消解 / 术语表 / Self-Query / 多子问 RRF）→ 混合检索重排 → `<untrusted_context>` 隔离生成、强制引用与低置信度转人工，并记录路由与耗时审计。

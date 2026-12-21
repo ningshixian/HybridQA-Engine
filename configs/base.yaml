@@ -1,6 +1,6 @@
 # 应用基础信息与本地文件路径
 app:
-  name: hybrid-qa-service
+  name: hybrid-qa-engine
   version: 0.1.0
   environment: dev
   data_path: ./data/demo_qa.json

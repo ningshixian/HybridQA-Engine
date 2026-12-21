@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "hybrid-qa-service"
+name = "hybrid-qa-engine"
 version = "0.1.0"
-description = "Hybrid QA retrieval service combining dense vector search, BM25, filtering, and reranking"
+description = "面向企业客服与 FAQ 知识库场景的生产级混合检索与可控问答引擎"
 readme = "README.md"
 requires-python = ">=3.11"
 

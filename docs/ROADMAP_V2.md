@@ -20,11 +20,47 @@
 - **修复方案**：将 `priority_rule_filter` 与 Phase 8 新增的 `time_decay_filter` 统一改为**候选集量纲无关的相对比例缩放**（基于 `score_scale = max(abs(fused_score))` 按小比例叠加），确保业务优先级与时效衰减只做平局/近分微调，绝不淹没核心相关性。
 - **修复后**：`hybrid_rrf` Recall@5 恢复至 `0.7714`（Recall@10 `0.7886`），`hybrid_rrf_rerank` Recall@10 升至 `0.7943`，叠加条件式改写后 Recall@5 飙升至 **`0.9143`**（Recall@10 **`0.9257`**）。
 
-## 3. 可复现基准数据（本地开发环境实测）
+## 3. 可复现基准数据（真实模型 `degraded=false` + 降级基线对照）
 
-> 说明：当前本地 `.venv` 未安装 `sentence-transformers` / GPU 权重，评测报告显式标注 `degraded=true`（fallback 编码与重排）；生产部署通过 `infinity` Profile 挂载 `BAAI/bge-m3` 与 `BAAI/bge-reranker-v2-m3` 后，可直接重跑同一脚本产出真实模型对比表。
+### 3.1 真实模型六组消融（`BAAI/bge-m3` + `BAAI/bge-reranker-v2-m3`，Apple Silicon MPS fp16，`degraded=false`）
 
-### 3.1 六组消融实验（120 语料 × 200 分层查询）
+通过 `scripts/local_infinity_server.py` 启动与 Infinity HTTP 协议完全兼容的独立 MPS 推理服务，以 `allow_hash_fallback=false` 严格 Fail-Fast 模式实测：
+
+| Config | Recall@5 | Recall@10 | MRR@10 | NDCG@10 | `multi_turn` MRR | `acronym` MRR | P50 (ms) | P95 (ms) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `bm25_only` | 0.7829 | 0.7943 | 0.7601 | 0.7684 | 0.0048 | 0.8478 | 0.575 | 0.799 |
+| `dense_only` (`bge-m3`) | 0.8000 | 0.8057 | 0.7914 | 0.7950 | 0.0048 | 0.9833 | 26.762 | 159.644 |
+| `hybrid_rrf` | 0.8057 | 0.8057 | 0.7795 | 0.7862 | 0.0071 | 0.9278 | 26.443 | 31.273 |
+| `hybrid_rrf_rerank` | 0.8000 | 0.8057 | 0.7913 | 0.7948 | 0.0041 | 0.9833 | 94.189 | 166.653 |
+| `hybrid_rrf_rerank_rewrite` | **0.9200** | **0.9200** | **0.9105** | **0.9129** | **0.6000** | **0.9833** | 99.928 | 195.958 |
+| `hybrid_full_with_decay` | **0.9200** | **0.9200** | **0.9105** | **0.9129** | **0.6000** | **0.9833** | 99.198 | 122.729 |
+
+关键提升（真实模型）：
+- 相对纯 `bm25_only`：`Recall@5` **+13.71 pp**、`MRR@10` **+15.04 pp**、`NDCG@10` **+14.45 pp**；
+- 相对纯 `dense_only`：`Recall@5` **+12.00 pp**、`MRR@10` **+11.91 pp**；
+- `single_turn` MRR = **`1.0000`**、`glossary_acronym` MRR = **`0.9833`**、`hard_negative_paraphrase` MRR = **`0.9417`**；
+- 多轮指代 `multi_turn_coref` MRR 由 **`0.0041` → `0.6000`**。
+
+### 3.2 真实模型并发压测（40 req × concurrency 4，MPS fp16）
+
+| Workload | Error Rate | Cache Hit Rate | QPS | P50 (ms) | P95 (ms) | P99 (ms) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `search_cold` | 0.0% | 0.0% | 11.22 | 344.194 | 381.748 | 435.116 |
+| `search_warm`（精确缓存） | 0.0% | 82.5% | **69.66** | **0.877** | 288.825 | 323.810 |
+| `chat_warm`（语义缓存） | 0.0% | **90.0%** | **18.55** | **177.932** | 505.443 | 540.093 |
+
+> 精确缓存将 `search_warm` P50 从 `344.2ms` 压至 **`0.88ms`（392× 加速）**、吞吐提升 **6.2×**；语义缓存让 `chat_warm` 命中率从无语义缓存的 `0.0%` 升至 **`90.0%`**，跳过检索、重排与 LLM 生成，仅需一次向量编码。
+
+### 3.3 真实模型端到端护栏与忠实度评测（`eval/run_e2e_eval.py`）
+
+- `citation_consistency_rate`: **1.0**
+- `faithfulness_pass_rate`: **1.0**
+- `avg_faithfulness_score`: **1.0**
+- `guardrail_compliance_rate`: **1.0**
+- `forbidden_term_violations`: **0**
+- `latency_p50_ms`: **133.462 ms** / `latency_p95_ms`: **362.738 ms**
+
+### 3.4 附录：无 GPU 降级基线（CI 冒烟，`degraded=true`）
 
 | Config | Recall@5 | Recall@10 | MRR@10 | NDCG@10 | P50 (ms) | P95 (ms) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -32,27 +68,10 @@
 | `dense_only` | 0.7657 | 0.7829 | 0.7345 | 0.7462 | 0.622 | 0.892 |
 | `hybrid_rrf` | 0.7771 | 0.7943 | 0.7476 | 0.7590 | 0.737 | 0.971 |
 | `hybrid_rrf_rerank` | 0.7771 | 0.8000 | 0.7540 | 0.7651 | 0.880 | 1.086 |
-| `hybrid_rrf_rerank_rewrite` | **0.9143** | **0.9257** | **0.8675** | **0.8819** | 0.932 | 1.129 |
-| `hybrid_full_with_decay` | **0.9143** | **0.9257** | **0.8675** | **0.8819** | 0.975 | 1.178 |
+| `hybrid_rrf_rerank_rewrite` | 0.9143 | 0.9257 | 0.8675 | 0.8819 | 0.932 | 1.129 |
+| `hybrid_full_with_decay` | 0.9143 | 0.9257 | 0.8675 | 0.8819 | 0.975 | 1.178 |
 
-### 3.2 并发压测（60 req × concurrency 6，进程内 ASGI）
-
-| Workload | Error Rate | Cache Hit Rate | QPS | P50 (ms) | P95 (ms) | P99 (ms) |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `search_cold` | 0.0% | 0.0% | 762.07 | 5.683 | 12.369 | 22.301 |
-| `search_warm` | 0.0% | 90.0% | 950.35 | 1.713 | 23.450 | 38.486 |
-| `chat_warm`（含语义缓存） | 0.0% | **90.0%** | **990.41** | **2.745** | 20.896 | 37.491 |
-
-> 对比 Phase 5 初版（无语义缓存）时 `chat_warm` 的 `cache_hit_rate` 为 `0.0%`，接入版本化语义缓存后直接跃升至 **`90.0%`**，且通过数字/限定词一致性校验阻断“7天 vs 15天”“超过 7 天”等误命中风险。
-
-### 3.3 端到端护栏与忠实度评测（`eval/run_e2e_eval.py`）
-
-- `citation_consistency_rate`: **1.0**
-- `faithfulness_pass_rate`: **1.0**
-- `avg_faithfulness_score`: **1.0**
-- `guardrail_compliance_rate`: **1.0**
-- `forbidden_term_violations`: **0**
-- `latency_p50_ms`: **0.827 ms** / `latency_p95_ms`: **6.801 ms**
+> 进程内 ASGI 降级基线压测（60 req × concurrency 6）：`search_cold` `762.07 QPS` / `P50 5.683ms`，`search_warm` `950.35 QPS` / `P50 1.713ms`（`90.0%` 命中），`chat_warm` `990.41 QPS` / `P50 2.745ms`（`90.0%` 命中）。
 
 ## 4. 架构权衡 ADR：为何不在 FAQ 热路径全量上 GraphRAG？
 

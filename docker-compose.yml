@@ -96,8 +96,10 @@ services:
       KAFKA_CFG_CONTROLLER_LISTENER_NAMES: CONTROLLER
       KAFKA_KRAFT_CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
 
+  # Note: dual M3 models need >= 6 GB RAM in Docker/Colima; on Apple Silicon Macs,
+  # you can also run `python scripts/local_infinity_server.py` for MPS GPU acceleration.
   infinity:
-    image: michaelfeil/infinity:latest-cpu
+    image: michaelfeil/infinity:0.0.76
     profiles: ["inference"]
     command:
       - v2

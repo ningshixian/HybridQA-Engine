@@ -80,6 +80,8 @@ python -m hybrid_qa_service.workers.index_worker
 
 ## 离线评测、消融压测与垂域微调
 
+> 真实模型实测基线（`BAAI/bge-m3` + `BAAI/bge-reranker-v2-m3`，Apple Silicon MPS fp16，`degraded=false`）：120 语料 × 200 分层查询下，`hybrid_rrf_rerank_rewrite` 达成 **`Recall@5=0.9200` / `MRR@10=0.9105` / `NDCG@10=0.9129`**（较纯 BM25 `Recall@5` +13.71pp、`MRR@10` +15.04pp）；完整对照表与并发压测见 [docs/ROADMAP_V2.md](docs/ROADMAP_V2.md)，面试复盘见 [docs/INTERVIEW_GUIDE.md](docs/INTERVIEW_GUIDE.md)。
+
 ```bash
 # 生成 120 条 8 域语料与 200 条分层评测集
 python -m scripts.generate_benchmark_data
@@ -94,7 +96,8 @@ python -m eval.run_e2e_eval
 python -m eval.run_ablation --corpus data/cs_benchmark_corpus.json --dataset eval/datasets/cs_benchmark_200.jsonl
 python -m eval.run_load_bench --requests 60 --concurrency 6
 
-# 可选启动 Infinity 远程推理容器（Embedding + Reranker 解耦）
+# 启动本地 MPS 推理服务（Apple Silicon）或可选启动 Infinity Docker 容器
+python scripts/local_infinity_server.py --embed-model ~/.cache/hybridqa-models/bge-m3 --rerank-model ~/.cache/hybridqa-models/bge-reranker-v2-m3 --port 7997
 docker compose --profile inference up -d infinity
 
 # 难负样本挖掘与垂域 Reranker / Embedding (MRL) 微调（独立依赖 requirements-train.txt）

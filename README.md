@@ -125,3 +125,7 @@ pytest tests/integration -q
 **2. 在线检索与可控问答链路**
 1. **`/v1/search`**：查询归一化 → 版本化双级缓存（Redis + LRU）→ FAISS + `bm25s` 双路召回 → Weighted RRF 融合 → 三阶段过滤（DSL/有效期/优先级）→ CrossEncoder / LLM 重排。
 2. **`/v1/chat`**：会话窗口加载（PII 脱敏）→ 级联语义路由（Tier 1 概率校准 + Tier 2 灰区裁决 + `None` 拒识）→ 条件式 Query 改写（Skip Gate / 指代消解 / 术语表 / Self-Query / 多子问 RRF）→ 混合检索重排 → `<untrusted_context>` 隔离生成、强制引用与低置信度转人工，并记录路由与耗时审计。
+
+## License
+
+Apache License 2.0，见 [LICENSE](LICENSE)。

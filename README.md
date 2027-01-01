@@ -13,7 +13,8 @@
 - **多轮会话与条件式 Query 改写**：Redis 主存 + 本地 LRU/TTL 兜底的滑动窗口会话管理（含手机号/邮箱/身份证 PII 脱敏）；条件式改写支持清晰单轮 **Skip Gate**、多轮指代消解、垂域术语表展开、Self-Query 过滤器抽取与复合多子问 RRF 融合
 - **可控问答闭环与安全护栏**：`POST /v1/chat` 串联全链路；采用 `<untrusted_context>` 检索文档隔离防间接提示词注入、强制 `doc_id` 引用、输出禁词校验，以及低置信度拒答与转人工标记（`escalated`）
 - **离线评测与垂域微调管线**：内置检索（`Recall@K`/`MRR@10`/`NDCG@10`）、路由（`Macro-F1`/拒识召回）与端到端轨迹评测脚本，以及独立依赖的难负样本挖掘、Reranker 与 MRL Embedding 微调管线
-- **可机检分层架构与缓存防脏读**：Redis 主缓存 + 本地 LRU 兜底缓存（绑定 `index_version` 自动失效）；AST 架构边界测试强制约束各子系统零交叉导入、全图无循环依赖与零 `pickle`
+- **可机检分层架构与缓存防脏读**：Redis 主缓存 + 本地 LRU 兜底缓存 + **版本化语义答案缓存**（绑定 `index_version`、`tenant`、`acl_groups` 并内置数字/限定词一致性防误命中校验）；AST 架构边界测试强制约束各子系统零交叉导入、全图无循环依赖与零 `pickle`
+- **V2 生产纵深能力（Phase 5～8）**：Span 级忠实度幻觉验真（`heuristic_nli` / `lettucedetect` / `llm_judge`）、分阶段 SSE 流式输出（`POST /v1/chat/stream`）、远程推理服务解耦（`local` / `infinity` / `tei`）、标准 MCP JSON-RPC 2.0 协议面（`POST /mcp` 与 stdio 入口）、OpenTelemetry / 内存全链路追踪（`GET /v1/admin/traces`）、检索前 fail-closed ACL 隔离与量纲无关时间衰减，以及按路由可插拔的 `ExternalRetriever` 扩展点（详见 [docs/ROADMAP_V2.md](docs/ROADMAP_V2.md)）
 
 ## 目录结构
 
@@ -68,20 +69,33 @@ python -m hybrid_qa_service.workers.index_worker
 - `GET /health`（显式暴露 `degraded` 与 `degraded_reasons`）
 - `POST /v1/search`（混合检索，支持 `semantic`/`bm25`/`hybrid`、三阶段过滤、RRF 融合与重排）
 - `POST /v1/search/similarity`
-- `POST /v1/chat`（完整可控客服问答闭环：`conversation -> routing -> rewriting -> retrieval -> generation` + 隔离护栏 + 强制引用 + 低置信度转人工）
+- `POST /v1/chat`（完整可控客服问答闭环：语义缓存 + `conversation -> routing -> rewriting -> retrieval -> generation` + 隔离护栏 + Span 忠实度验真 + `X-Trace-Id`）
+- `POST /v1/chat/stream`（分阶段 SSE 流式输出：`stage -> token -> final`，支持校验失败 `override` 纠偏）
+- `POST /mcp`（标准 MCP JSON-RPC 2.0 工具服务：`hybrid_search` / `guarded_chat` / `route_query` / `index_status`，另支持 `python -m hybrid_qa_service.api.mcp_server` stdio 启动）
 - `POST /v1/documents/convert`
 - `POST /v1/admin/rebuild`
 - `GET /v1/admin/index/status`（返回当前激活版本、影子版本及可回滚版本列表）
 - `POST /v1/admin/index/switch`（双索引灰度与原子回滚）
+- `GET /v1/admin/traces`（查看最近链路 Trace 与语义缓存统计）
 
-## 离线评测与垂域微调
+## 离线评测、消融压测与垂域微调
 
 ```bash
+# 生成 120 条 8 域语料与 200 条分层评测集
+python -m scripts.generate_benchmark_data
+
 # 校验评测集与运行检索 / 路由 / 端到端评测
-python -m eval.validate_dataset
-python -m eval.run_retrieval_eval
+python -m eval.validate_dataset --dataset eval/datasets/cs_benchmark_200.jsonl
+python -m eval.run_retrieval_eval --data-path data/cs_benchmark_corpus.json --dataset eval/datasets/cs_benchmark_200.jsonl
 python -m eval.run_router_eval
 python -m eval.run_e2e_eval
+
+# 6 组消融实验（输出 JSON + Markdown）与并发压测
+python -m eval.run_ablation --corpus data/cs_benchmark_corpus.json --dataset eval/datasets/cs_benchmark_200.jsonl
+python -m eval.run_load_bench --requests 60 --concurrency 6
+
+# 可选启动 Infinity 远程推理容器（Embedding + Reranker 解耦）
+docker compose --profile inference up -d infinity
 
 # 难负样本挖掘与垂域 Reranker / Embedding (MRL) 微调（独立依赖 requirements-train.txt）
 python -m training.mine_hard_negatives

@@ -6,11 +6,21 @@ terms:
   SSO: "企业单点登录认证"
   MFA: "多因素安全验证"
   BMS: "动力电池管理系统"
+  SOC: "电池荷电状态（剩余电量百分比）"
+  NFC: "近场通信卡片钥匙"
+  BLE: "低功耗蓝牙手机钥匙"
+  VIN: "车辆识别代码（车架号）"
+  V2L: "车辆对外放电功能"
+  FP: "电子或纸质增值税发票"
 
 # Self-Query metadata extraction rules
 self_query_rules:
   category:
-    account: ["账号", "账户", "密码", "登录", "安全中心"]
-    vehicle.ota: ["ota", "车机", "车辆升级", "系统升级"]
-    billing: ["发票", "账单", "开票", "扣费"]
-    order: ["订单", "物流", "发货", "快递"]
+    account: ["账号", "账户", "密码", "登录", "安全中心", "sso", "mfa"]
+    vehicle.ota: ["ota", "车机", "车辆升级", "系统升级", "固件"]
+    charging: ["充电", "超充", "家充", "soc", "v2l", "bms", "电池"]
+    orders_refund: ["订单", "物流", "发货", "快递", "退款", "退货", "换货", "定金"]
+    invoice_tax: ["发票", "账单", "开票", "扣费", "税号", "抬头", "fp"]
+    warranty_service: ["质保", "保修", "保养", "维修", "救援", "vin"]
+    membership: ["会员", "积分", "权益", "vip", "等级"]
+    app_bluetooth_key: ["蓝牙钥匙", "nfc", "ble", "数字钥匙", "授权钥匙"]

@@ -22,6 +22,7 @@ def search(
         top_k=request.top_k,
         mode=SearchMode(request.mode),
         filters=request.filters,
+        acl_groups=request.acl_groups,
         use_cache=request.use_cache,
         use_rerank=request.use_rerank,
         debug=request.debug,

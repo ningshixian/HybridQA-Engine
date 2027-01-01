@@ -5,6 +5,8 @@ import logging
 from pathlib import Path
 from typing import Any
 
+import httpx
+
 from hybrid_qa_service.core.interfaces import BaseReranker
 from hybrid_qa_service.core.llm import chat_completion
 from hybrid_qa_service.core.models import SearchHit
@@ -36,13 +38,49 @@ class CrossEncoderReranker(BaseReranker):
         *,
         allow_hash_fallback: bool = True,
         local_files_only: bool = True,
+        backend: str = "local",
+        remote_base_url: str = "",
+        remote_api_key: str = "",
+        remote_timeout_seconds: float = 5.0,
     ) -> None:
         self.model_name = model_name
         self.allow_hash_fallback = allow_hash_fallback
         self.local_files_only = local_files_only
+        self.backend = backend
+        self.remote_base_url = remote_base_url.rstrip("/")
+        self.remote_api_key = remote_api_key
+        self.remote_timeout_seconds = remote_timeout_seconds
         self._model: Any = None
         self.degraded: bool = False
         self.degraded_reason: str | None = None
+
+    def _rerank_remote(self, query: str, candidates: list[SearchHit]) -> list[SearchHit]:
+        if not self.remote_base_url:
+            raise ValueError(f"Remote reranker backend '{self.backend}' requires remote_base_url")
+        docs = [hit.document.content for hit in candidates]
+        headers = {"Authorization": f"Bearer {self.remote_api_key}"} if self.remote_api_key else {}
+        with httpx.Client(timeout=self.remote_timeout_seconds, trust_env=False) as client:
+            if self.backend == "infinity":
+                resp = client.post(
+                    f"{self.remote_base_url}/rerank",
+                    headers=headers,
+                    json={"model": self.model_name, "query": query, "documents": docs},
+                )
+                resp.raise_for_status()
+                items = resp.json()["results"]
+                score_map = {int(item["index"]): float(item["relevance_score"]) for item in items}
+            elif self.backend == "tei":
+                resp = client.post(
+                    f"{self.remote_base_url}/rerank",
+                    headers=headers,
+                    json={"query": query, "texts": docs},
+                )
+                resp.raise_for_status()
+                score_map = {int(item["index"]): float(item["score"]) for item in resp.json()}
+            else:
+                raise ValueError(f"Unsupported reranker backend: {self.backend}")
+        scored = [candidate.copy_with(rerank_score=score_map.get(idx, 0.0)) for idx, candidate in enumerate(candidates)]
+        return sorted(scored, key=lambda item: item.rerank_score or 0.0, reverse=True)
 
     def _mark_degraded(self, reason: str) -> None:
         if not self.degraded:
@@ -58,6 +96,15 @@ class CrossEncoderReranker(BaseReranker):
     ) -> list[SearchHit]:
         if not candidates:
             return []
+        if self.backend in {"infinity", "tei"}:
+            try:
+                return self._rerank_remote(query, candidates)
+            except Exception as exc:
+                reason = f"reranker_remote_failed:{self.backend}:{type(exc).__name__}"
+                if not self.allow_hash_fallback:
+                    raise RuntimeError(f"Remote reranker call ({self.backend}) failed: {exc}") from exc
+                self._mark_degraded(reason)
+                return _token_overlap_rerank(query, candidates)
         is_local = is_local_model_path(self.model_name)
         model_path = Path(self.model_name).expanduser()
         if is_local and not model_path.exists():

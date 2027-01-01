@@ -5,6 +5,7 @@ import logging
 from pathlib import Path
 from typing import Any
 
+import httpx
 import numpy as np
 
 from hybrid_qa_service.core.text import is_local_model_path, tokenize_text
@@ -25,6 +26,10 @@ class VectorProcessor:
         local_files_only: bool = True,
         use_whitening: bool = False,
         embedding_dim: int | None = None,
+        backend: str = "local",
+        remote_base_url: str = "",
+        remote_api_key: str = "",
+        remote_timeout_seconds: float = 5.0,
     ) -> None:
         self.model_name = model_name
         self.whitening_dim = whitening_dim
@@ -33,11 +38,39 @@ class VectorProcessor:
         self.local_files_only = local_files_only
         self.use_whitening = use_whitening
         self.embedding_dim = embedding_dim
+        self.backend = backend
+        self.remote_base_url = remote_base_url.rstrip("/")
+        self.remote_api_key = remote_api_key
+        self.remote_timeout_seconds = remote_timeout_seconds
         self._model: Any = None
         self.kernel: np.ndarray | None = None
         self.bias: np.ndarray | None = None
         self.degraded: bool = False
         self.degraded_reason: str | None = None
+
+    def _encode_remote(self, texts: list[str]) -> np.ndarray:
+        if not self.remote_base_url:
+            raise ValueError(f"Remote embedding backend '{self.backend}' requires remote_base_url")
+        headers = {"Authorization": f"Bearer {self.remote_api_key}"} if self.remote_api_key else {}
+        with httpx.Client(timeout=self.remote_timeout_seconds, trust_env=False) as client:
+            if self.backend == "infinity":
+                resp = client.post(
+                    f"{self.remote_base_url}/embeddings",
+                    headers=headers,
+                    json={"model": self.model_name, "input": texts},
+                )
+                resp.raise_for_status()
+                items = sorted(resp.json()["data"], key=lambda row: int(row.get("index", 0)))
+                return np.asarray([row["embedding"] for row in items], dtype=np.float32)
+            if self.backend == "tei":
+                resp = client.post(
+                    f"{self.remote_base_url}/embed",
+                    headers=headers,
+                    json={"inputs": texts},
+                )
+                resp.raise_for_status()
+                return np.asarray(resp.json(), dtype=np.float32)
+        raise ValueError(f"Unsupported embedding backend: {self.backend}")
 
     def _mark_degraded(self, reason: str) -> None:
         if not self.degraded:
@@ -49,6 +82,15 @@ class VectorProcessor:
         """Encode texts into raw dense vectors prior to whitening or normalization."""
         if not texts:
             return np.zeros((0, 0), dtype=np.float32)
+        if self.backend in {"infinity", "tei"}:
+            try:
+                return self._encode_remote(texts)
+            except Exception as exc:
+                reason = f"embedding_remote_failed:{self.backend}:{type(exc).__name__}"
+                if not self.allow_hash_fallback:
+                    raise RuntimeError(f"Remote embedding call ({self.backend}) failed: {exc}") from exc
+                self._mark_degraded(reason)
+                return np.vstack([self._fallback_embedding(text) for text in texts])
         is_local = is_local_model_path(self.model_name)
         model_path = Path(self.model_name).expanduser()
         if is_local and not model_path.exists():

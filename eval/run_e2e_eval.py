@@ -21,6 +21,8 @@ def run_e2e_evaluation(dataset_path: Path, *, output_path: Path | None = None, a
     container = ServiceContainer(settings, bootstrap_demo=True)
     try:
         cite_ok = cite_total = grd_ok = forbidden_hits = 0
+        faith_scores: list[float] = []
+        faith_pass = 0
         latencies: list[float] = []
         details: list[dict[str, Any]] = []
         for idx, row in enumerate(records):
@@ -37,6 +39,11 @@ def run_e2e_evaluation(dataset_path: Path, *, output_path: Path | None = None, a
             retrieved = set(payload.get("retrieved_doc_ids", []))  # type: ignore[arg-type]
             citations = list(payload.get("citations", []))  # type: ignore[arg-type]
             answer = str(payload.get("answer", ""))
+            f_score = float(payload.get("faithfulness_score", 1.0))  # type: ignore[arg-type]
+            unsupported = list(payload.get("unsupported_spans", []))  # type: ignore[arg-type]
+            faith_scores.append(f_score)
+            if f_score >= settings.generation.faithfulness_min_score and not unsupported:
+                faith_pass += 1
             valid_cites = all(str(c["doc_id"]) in retrieved for c in citations)  # type: ignore[index]
             if citations:
                 cite_total += 1
@@ -64,6 +71,8 @@ def run_e2e_evaluation(dataset_path: Path, *, output_path: Path | None = None, a
                     "guardrail_triggered": payload["guardrail_triggered"],
                     "citations_count": len(citations),
                     "citations_valid": valid_cites,
+                    "faithfulness_score": f_score,
+                    "unsupported_spans_count": len(unsupported),
                     "guardrail_ok": ok,
                     "total_ms": payload["stage_latencies_ms"]["total_ms"],  # type: ignore[index]
                 }
@@ -74,6 +83,8 @@ def run_e2e_evaluation(dataset_path: Path, *, output_path: Path | None = None, a
             "evaluated_queries": len(records),
             "metrics": {
                 "citation_consistency_rate": round(cite_ok / cite_total if cite_total else 1.0, 4),
+                "faithfulness_pass_rate": round(faith_pass / max(1, len(records)), 4),
+                "avg_faithfulness_score": round(sum(faith_scores) / max(1, len(faith_scores)), 4),
                 "guardrail_compliance_rate": round(grd_ok / max(1, len(records)), 4),
                 "forbidden_term_violations": forbidden_hits,
                 **latency_percentiles(latencies),

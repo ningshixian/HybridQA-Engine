@@ -63,10 +63,18 @@ retrieval:
   quantized_oversample_factor: 3
   shadow_version: null
   shadow_traffic_ratio: 0.0
+  time_decay_enabled: false
+  time_decay_half_life_days: 180.0
+  time_decay_weight: 0.08
+  enforce_acl: true
 
-# 重排阶段配置：默认推荐中文/多语垂域 BGE-Reranker，LLM reranker 按需开启
+# 重排阶段配置：默认推荐中文/多语垂域 BGE-Reranker，支持 local / infinity / tei
 rerank:
   cross_encoder_model: BAAI/bge-reranker-v2-m3
+  backend: local
+  remote_base_url: ""
+  remote_api_key: ""
+  remote_timeout_seconds: 5.0
   allow_hash_fallback: true
   local_files_only: true
   enable_llm: false
@@ -82,9 +90,13 @@ etl:
   incremental_poll_seconds: 30
   checkpoint_key: mysql_source
 
-# 向量编码与白化/MRL配置（推荐自托管 BAAI/bge-m3，关闭旧式强制白化，可选 MRL 维度截断）
+# 向量编码与白化/MRL配置（支持 local / infinity / tei，可选 MRL 维度截断）
 training:
   encoder_model_name: BAAI/bge-m3
+  backend: local
+  remote_base_url: ""
+  remote_api_key: ""
+  remote_timeout_seconds: 5.0
   allow_hash_fallback: true
   local_files_only: true
   use_whitening: false
@@ -150,3 +162,25 @@ generation:
     - "system prompt"
     - "系统提示词"
     - "无条件全额赔付"
+  faithfulness_enabled: true
+  faithfulness_backend: heuristic_nli
+  faithfulness_min_score: 0.60
+  enforce_faithfulness: true
+  lettucedetect_model: KRLabsOrg/lettucedect-base-modernbert-en-v1
+  allow_verifier_fallback: true
+
+# 版本化语义答案缓存（仅对高置信单轮 FAQ 生效）
+semantic_cache:
+  enabled: true
+  similarity_threshold: 0.94
+  max_entries: 512
+  ttl_seconds: 300
+  require_numeric_parity: true
+
+# OpenTelemetry / 内存全链路追踪
+observability:
+  tracing_enabled: true
+  otel_enabled: false
+  otlp_endpoint: ""
+  service_name: hybrid-qa-engine
+  in_memory_max_traces: 200

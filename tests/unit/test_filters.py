@@ -92,3 +92,16 @@ def test_validity_and_priority_filters_do_not_mutate_input() -> None:
     assert ranked[0].document.id == "1"
     assert ranked[0].fused_score > 0.5
     assert hit_valid.fused_score == 0.5
+
+
+def test_priority_rule_filter_preserves_rrf_relevance_ranking() -> None:
+    exact_legacy = _hit(
+        Document(id="legacy", content="exact", answer="a", topic="t", source="mysql_faq", metadata={"priority": 60}),
+        score=0.0164,
+    )
+    irrelevant_current = _hit(
+        Document(id="current", content="other", answer="b", topic="t", source="mysql_faq", metadata={"priority": 100}),
+        score=0.0080,
+    )
+    ranked = priority_rule_filter([irrelevant_current, exact_legacy], {"mysql_faq": 100})
+    assert [hit.document.id for hit in ranked] == ["legacy", "current"]

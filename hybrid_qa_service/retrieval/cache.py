@@ -49,9 +49,13 @@ class QueryCache:
         filters: dict[str, Any] | None,
         tenant: str,
         language: str,
+        acl_groups: list[str] | None = None,
     ) -> str:
         payload = json.dumps(filters or {}, ensure_ascii=False, sort_keys=True)
-        digest = hashlib.sha256(f"{normalized_query}|{payload}|{tenant}|{language}".encode("utf-8")).hexdigest()
+        acl_key = ",".join(sorted({str(g) for g in (acl_groups or [])}))
+        digest = hashlib.sha256(
+            f"{normalized_query}|{payload}|{tenant}|{language}|{acl_key}".encode("utf-8")
+        ).hexdigest()
         return f"qa:{digest}"
 
     def get(self, key: str, index_version: str) -> dict[str, Any] | None:

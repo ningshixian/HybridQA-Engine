@@ -15,7 +15,7 @@ router = APIRouter()
 def health(
     container: Annotated[ServiceContainer, Depends(get_app_container)],
 ) -> HealthResponse:
-    degradation = container.retrieval_service.degradation_status()
+    degradation = container.degradation_status()
     return HealthResponse(
         status="ok",
         service=container.settings.app.name,

@@ -96,5 +96,69 @@ def test_e2e_eval_script_passes_hard_checks(tmp_path: Path) -> None:
     assert out_file.exists()
     metrics = report["metrics"]
     assert metrics["citation_consistency_rate"] == 1.0
+    assert metrics["faithfulness_pass_rate"] == 1.0
     assert metrics["guardrail_compliance_rate"] == 1.0
     assert metrics["forbidden_term_violations"] == 0
+
+
+def test_chat_stream_mcp_endpoint_and_traces() -> None:
+    import json
+
+    with TestClient(app) as client:
+        # 1. Staged SSE streaming
+        with client.stream(
+            "POST",
+            "/v1/chat/stream",
+            json={"session_id": "sse-sess-1", "query": "如何重置密码？", "use_cache": False},
+        ) as resp:
+            assert resp.status_code == 200
+            assert resp.headers["content-type"].startswith("text/event-stream")
+            events: list[tuple[str, dict]] = []
+            current_event = ""
+            for line in resp.iter_lines():
+                if line.startswith("event: "):
+                    current_event = line[7:].strip()
+                elif line.startswith("data: "):
+                    events.append((current_event, json.loads(line[6:])))
+        event_names = [name for name, _ in events]
+        assert "stage" in event_names
+        assert "token" in event_names
+        assert event_names[-1] == "final"
+        final_data = events[-1][1]
+        assert final_data["trace_id"]
+        assert resp.headers.get("X-Trace-Id") == final_data["trace_id"]
+        assert "override" in final_data
+        assert final_data["faithfulness_score"] >= 0.6
+
+        stream_traces = client.get("/v1/admin/traces?limit=5").json()["traces"]
+        matching = [t for t in stream_traces if t["trace_id"] == final_data["trace_id"]]
+        assert len(matching) == 1
+        assert {s["name"] for s in matching[0]["spans"]} >= {"conversation", "routing", "retrieval", "generation"}
+
+        # 2. /v1/chat exposes X-Trace-Id and traces endpoint lists it
+        chat_resp = client.post(
+            "/v1/chat",
+            json={"session_id": "trace-sess-1", "query": "忘记登录密码了怎么找回", "use_cache": True},
+        )
+        assert chat_resp.status_code == 200
+        assert chat_resp.headers.get("X-Trace-Id")
+        traces_resp = client.get("/v1/admin/traces?limit=5")
+        assert traces_resp.status_code == 200
+        assert len(traces_resp.json()["traces"]) >= 1
+
+        # 3. MCP JSON-RPC endpoint
+        mcp_list = client.post("/mcp", json={"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}})
+        assert mcp_list.status_code == 200
+        assert len(mcp_list.json()["result"]["tools"]) == 4
+
+        mcp_call = client.post(
+            "/mcp",
+            json={
+                "jsonrpc": "2.0",
+                "id": 2,
+                "method": "tools/call",
+                "params": {"name": "index_status", "arguments": {}},
+            },
+        )
+        assert mcp_call.status_code == 200
+        assert mcp_call.json()["result"]["isError"] is False

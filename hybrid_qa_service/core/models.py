@@ -188,6 +188,19 @@ class Citation:
 
 
 @dataclass
+class FaithfulnessResult:
+    score: float
+    supported: bool
+    unsupported_spans: list[str] = field(default_factory=list)
+    verifier_backend: str = "heuristic_nli"
+    degraded: bool = False
+    degraded_reason: str | None = None
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass
 class GenerationResult:
     answer: str
     citations: list[Citation] = field(default_factory=list)
@@ -196,6 +209,9 @@ class GenerationResult:
     escalation_reason: str | None = None
     guardrail_triggered: bool = False
     guardrail_reason: str | None = None
+    faithfulness_score: float = 1.0
+    unsupported_spans: list[str] = field(default_factory=list)
+    faithfulness_backend: str = "none"
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -206,6 +222,9 @@ class GenerationResult:
             "escalation_reason": self.escalation_reason,
             "guardrail_triggered": self.guardrail_triggered,
             "guardrail_reason": self.guardrail_reason,
+            "faithfulness_score": self.faithfulness_score,
+            "unsupported_spans": list(self.unsupported_spans),
+            "faithfulness_backend": self.faithfulness_backend,
         }
 
 

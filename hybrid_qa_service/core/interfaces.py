@@ -6,6 +6,7 @@ from typing import Any, Iterator, Protocol
 from hybrid_qa_service.core.models import (
     ConversationState,
     Document,
+    FaithfulnessResult,
     RewriteResult,
     RouteDecision,
     SearchHit,
@@ -54,6 +55,29 @@ class QueryRewriter(Protocol):
         query: str,
         history: list[dict[str, str]] | None = None,
     ) -> RewriteResult: ...
+
+
+class FaithfulnessVerifier(Protocol):
+    """Contract for span/claim-level grounding verification against retrieved context."""
+
+    def verify(
+        self,
+        query: str,
+        answer: str,
+        contexts: list[dict[str, Any]],
+    ) -> FaithfulnessResult: ...
+
+
+class ExternalRetriever(Protocol):
+    """Extension hook for plugging in long-doc tree or graph retrievers per route."""
+
+    def retrieve(
+        self,
+        query: str,
+        *,
+        top_k: int = 5,
+        filters: dict[str, Any] | None = None,
+    ) -> list[SearchHit]: ...
 
 
 class BaseReranker(ABC):

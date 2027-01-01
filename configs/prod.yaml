@@ -14,3 +14,6 @@ training:
 rerank:
   allow_hash_fallback: false
   local_files_only: false
+
+generation:
+  allow_verifier_fallback: false

@@ -1,0 +1,3002 @@
+[
+  {
+    "id": "account-001",
+    "standard_question": "如何重置登录密码？",
+    "similar_questions": [
+      "忘记密码怎么办？",
+      "密码怎么修改？"
+    ],
+    "answer": "进入账户设置，选择安全中心，点击重置密码并在 10 分钟内完成短信校验。",
+    "category": "account",
+    "source": "mysql_faq",
+    "tags": [
+      "password",
+      "account"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-08-01T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "account-002",
+    "standard_question": "如何绑定新的手机号？",
+    "similar_questions": [
+      "更换手机号码怎么操作？",
+      "换绑手机号流程"
+    ],
+    "answer": "在个人中心的安全验证页面完成原手机号校验后，即可换绑新手机号，每日最多操作 3 次。",
+    "category": "account",
+    "source": "mysql_faq",
+    "tags": [
+      "phone",
+      "account"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-06-15T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "account-003",
+    "standard_question": "企业账号如何开启 SSO 单点登录？",
+    "similar_questions": [
+      "怎么配置公司单点登录认证？",
+      "SSO 接入流程是什么？"
+    ],
+    "answer": "企业管理员在组织管理控制台上传 SAML 2.0 元数据文件并完成域名验证，审核通常需 48 小时。",
+    "category": "account",
+    "source": "mysql_faq",
+    "tags": [
+      "sso",
+      "enterprise"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-07-10T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "account-004",
+    "standard_question": "如何开启 MFA 多因素安全验证？",
+    "similar_questions": [
+      "双重验证在哪里打开？",
+      "MFA 绑定步骤"
+    ],
+    "answer": "前往安全中心启用多因素安全验证，支持绑定动态口令应用或硬件安全密钥。",
+    "category": "account",
+    "source": "mysql_faq",
+    "tags": [
+      "mfa",
+      "security"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-07-22T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "account-005",
+    "standard_question": "账号连续输错密码被锁定怎么办？",
+    "similar_questions": [
+      "登录失败次数过多被锁住",
+      "账号锁定期多久？"
+    ],
+    "answer": "连续输错密码 5 次将自动锁定 30 分钟，到期自动解锁或通过人脸核身提前解除。",
+    "category": "account",
+    "source": "mysql_faq",
+    "tags": [
+      "lock",
+      "account"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-05-12T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "account-006",
+    "standard_question": "如何注销个人账号？",
+    "similar_questions": [
+      "删除账户申请步骤",
+      "注销账号数据保留多久？"
+    ],
+    "answer": "结清未完成订单后在设置-隐私中心提交注销申请，有 15 天冷静期，期满永久清除数据。",
+    "category": "account",
+    "source": "mysql_faq",
+    "tags": [
+      "delete",
+      "privacy"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-04-20T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "account-007",
+    "standard_question": "旧版实名认证修改规则",
+    "similar_questions": [
+      "历史实名认证变更说明",
+      "2024版实名修改政策"
+    ],
+    "answer": "2024 年规则要求线下提交纸质公函，审核周期 7 个工作日（已由 2026 年线上流程替代）。",
+    "category": "account",
+    "source": "mysql_faq",
+    "tags": [
+      "kyc",
+      "legacy"
+    ],
+    "priority": 60,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2024-03-01T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "legacy"
+    }
+  },
+  {
+    "id": "account-008",
+    "standard_question": "新版实名认证变更流程",
+    "similar_questions": [
+      "如何更改账户实名信息？",
+      "2026最新实名认证修改"
+    ],
+    "answer": "2026 年起支持 App 内上传证件并视频核验变更实名认证，最快 2 小时内完成审核。",
+    "category": "account",
+    "source": "mysql_faq",
+    "tags": [
+      "kyc",
+      "policy"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-10-01T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "account-009",
+    "standard_question": "如何查看账号最近的登录设备记录？",
+    "similar_questions": [
+      "怎么踢出陌生登录终端？",
+      "异常登录设备排查"
+    ],
+    "answer": "进入安全中心-登录设备管理，可查看近 90 天终端 IP 并一键下线可疑设备。",
+    "category": "account",
+    "source": "mysql_faq",
+    "tags": [
+      "device",
+      "security"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-05-25T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "account-010",
+    "standard_question": "账号如何授权给家人子账户使用？",
+    "similar_questions": [
+      "添加家庭共享账号步骤",
+      "子账号最多添加几个？"
+    ],
+    "answer": "主车主可在车辆管理-家庭共享中邀请最多 5 名家人，子账号不支持转让主权。",
+    "category": "account",
+    "source": "mysql_faq",
+    "tags": [
+      "family",
+      "account"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-06-02T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "account-011",
+    "standard_question": "无法收到短信验证码怎么处理？",
+    "similar_questions": [
+      "登录收不到验证码怎么办？",
+      "短信验证延迟排查"
+    ],
+    "answer": "请检查手机拦截列表及信号状态，同一手机号 60 秒内限发 1 条，单日上限 10 条。",
+    "category": "account",
+    "source": "mysql_faq",
+    "tags": [
+      "sms",
+      "account"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-07-01T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "account-012",
+    "standard_question": "VIP 客户专属双因素应急恢复通道",
+    "similar_questions": [
+      "黑卡会员丢失验证器怎么登录？",
+      "VIP 账号快速解锁"
+    ],
+    "answer": "黑卡 VIP 客户联系专属管家完成双人复核后，可在 15 分钟内重置 MFA 验证器。",
+    "category": "account",
+    "source": "mysql_faq",
+    "tags": [
+      "vip",
+      "mfa"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-09-10T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "vip"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "account-013",
+    "standard_question": "坐席内部账号风控解封 SOP",
+    "similar_questions": [
+      "客服如何处理高风险锁定账号？",
+      "内部解封审核标准"
+    ],
+    "answer": "内部坐席须在风控后台核对工单审批编号与证件原件影印件，严禁跳过主管复核。",
+    "category": "account",
+    "source": "mysql_faq",
+    "tags": [
+      "internal",
+      "sop"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-09-20T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "internal_agent"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "account-014",
+    "standard_question": "如何导出个人账号历史操作数据？",
+    "similar_questions": [
+      "下载我的隐私数据副本",
+      "数据可携带权申请"
+    ],
+    "answer": "在隐私中心提交导出请求后，系统将在 72 小时内生成加密压缩包并发送至绑定邮箱。",
+    "category": "account",
+    "source": "mysql_faq",
+    "tags": [
+      "export",
+      "privacy"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-03-18T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "account-015",
+    "standard_question": "第三方微信一键登录如何解绑？",
+    "similar_questions": [
+      "取消微信快捷登录授权",
+      "解绑第三方登录入口"
+    ],
+    "answer": "在账号与安全-第三方绑定中关闭微信授权即可，解绑前须确保已设置登录密码。",
+    "category": "account",
+    "source": "mysql_faq",
+    "tags": [
+      "oauth",
+      "account"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-04-05T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "vehicle_ota-001",
+    "standard_question": "车辆 OTA 如何在线升级？",
+    "similar_questions": [
+      "怎样进行空中固件更新？",
+      "车机系统升级步骤"
+    ],
+    "answer": "车辆联网且电量高于 30% 时挂入 P 挡，进入设置-系统升级点击立即安装，预计耗时 45 分钟。",
+    "category": "vehicle.ota",
+    "source": "mysql_faq",
+    "tags": [
+      "ota",
+      "upgrade"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-08-18T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "vehicle_ota-002",
+    "standard_question": "OTA 升级失败提示校验错误怎么办？",
+    "similar_questions": [
+      "车机固件包下载中断如何重试？",
+      "系统更新卡住怎么处理？"
+    ],
+    "answer": "请切换至稳定 Wi-Fi 后重新下载安装包，若连续失败 2 次请联系售后预约到店刷机。",
+    "category": "vehicle.ota",
+    "source": "mysql_faq",
+    "tags": [
+      "ota",
+      "error"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-07-05T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "vehicle_ota-003",
+    "standard_question": "OTA 升级期间可以解锁或驾驶车辆吗？",
+    "similar_questions": [
+      "更新系统时车门能打开吗？",
+      "OTA 安装注意事项"
+    ],
+    "answer": "安装期间车辆将禁用驾驶与高压下电功能，预计 40 分钟内请勿操作刹车或拔除电源。",
+    "category": "vehicle.ota",
+    "source": "mysql_faq",
+    "tags": [
+      "ota",
+      "safety"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-06-20T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "vehicle_ota-004",
+    "standard_question": "如何设置夜间定时自动 OTA 升级？",
+    "similar_questions": [
+      "预约凌晨两点更新车机",
+      "关闭自动下载固件开关"
+    ],
+    "answer": "在设置-系统升级-预约更新中选择时间窗口（如 02:00），系统会提前在闲时下载更新包。",
+    "category": "vehicle.ota",
+    "source": "mysql_faq",
+    "tags": [
+      "ota",
+      "schedule"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-05-11T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "vehicle_ota-005",
+    "standard_question": "车机屏幕黑屏如何强制重启？",
+    "similar_questions": [
+      "中控卡死无响应怎么复位？",
+      "双滚轮重启车机方法"
+    ],
+    "answer": "同时长按方向盘两侧滚轮 10 秒即可软重启中控屏幕，不会清除车辆行驶数据与设置。",
+    "category": "vehicle.ota",
+    "source": "mysql_faq",
+    "tags": [
+      "screen",
+      "reboot"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-06-28T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "vehicle_ota-006",
+    "standard_question": "旧版 OTA 推送分批策略说明",
+    "similar_questions": [
+      "为什么别人收到更新我没收到？",
+      "2024版灰度推送规则"
+    ],
+    "answer": "2024 年灰度推送周期为 30 天，按 VIN 末尾随机抽样释放。",
+    "category": "vehicle.ota",
+    "source": "mysql_faq",
+    "tags": [
+      "ota",
+      "legacy"
+    ],
+    "priority": 60,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2024-02-10T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "legacy"
+    }
+  },
+  {
+    "id": "vehicle_ota-007",
+    "standard_question": "新版 OTA 全量推送节奏说明",
+    "similar_questions": [
+      "为什么还没收到最新版本升级包？",
+      "2026版 OTA 推送时间"
+    ],
+    "answer": "2026 年起采用 7 天三批滚动推送策略，VIP 车主及内测组可提前 48 小时获取更新。",
+    "category": "vehicle.ota",
+    "source": "mysql_faq",
+    "tags": [
+      "ota",
+      "policy"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-11-01T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "vehicle_ota-008",
+    "standard_question": "OTA 升级后可以回退到上一个版本吗？",
+    "similar_questions": [
+      "新版车机不习惯能降级吗？",
+      "系统版本回滚政策"
+    ],
+    "answer": "处于安全与功能一致性考虑，车主端不支持自行降级；若遇严重故障可由服务中心评估回退。",
+    "category": "vehicle.ota",
+    "source": "mysql_faq",
+    "tags": [
+      "ota",
+      "rollback"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-04-12T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "vehicle_ota-009",
+    "standard_question": "车机语音助手无法唤醒怎么排查？",
+    "similar_questions": [
+      "喊语音助手没反应怎么办？",
+      "麦克风权限检测方法"
+    ],
+    "answer": "请确认网络在线、麦克风未静音并已开启语音唤醒，必要时重启车机后重试。",
+    "category": "vehicle.ota",
+    "source": "mysql_faq",
+    "tags": [
+      "voice",
+      "cockpit"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-05-03T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "vehicle_ota-010",
+    "standard_question": "导航离线地图包如何更新？",
+    "similar_questions": [
+      "车机高德地图版本太旧怎么升？",
+      "下载城市离线导航数据"
+    ],
+    "answer": "进入车机导航-设置-离线数据，选择对应省份包在 Wi-Fi 下更新，单省包约 1.2GB。",
+    "category": "vehicle.ota",
+    "source": "mysql_faq",
+    "tags": [
+      "map",
+      "cockpit"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-07-19T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "vehicle_ota-011",
+    "standard_question": "CarPlay 或手机投屏连接不稳定怎么办？",
+    "similar_questions": [
+      "无线投屏频繁断连排查",
+      "车机热点配对重置"
+    ],
+    "answer": "建议删除车机与手机两端配对记录，保持系统为最新版本后重新通过 Bluetooth 建立握手。",
+    "category": "vehicle.ota",
+    "source": "mysql_faq",
+    "tags": [
+      "mirror",
+      "cockpit"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-03-30T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "vehicle_ota-012",
+    "standard_question": "车机流量套餐包含哪些内容？",
+    "similar_questions": [
+      "车载娱乐流量每月多少 GB？",
+      "车联网基础流量收费吗？"
+    ],
+    "answer": "基础车控与导航流量终身免费，影音娱乐流量赠送 10GB/月，超出后可购买 30GB 加速包。",
+    "category": "vehicle.ota",
+    "source": "mysql_faq",
+    "tags": [
+      "traffic",
+      "cockpit"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-08-05T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "vehicle_ota-013",
+    "standard_question": "如何查看当前车机固件版本号？",
+    "similar_questions": [
+      "在哪里看系统版本和发行说明？",
+      "OTA 更新日志查询路径"
+    ],
+    "answer": "在车机设置-关于本车中可查看当前固件版本号、构建日期及完整更新日志。",
+    "category": "vehicle.ota",
+    "source": "mysql_faq",
+    "tags": [
+      "version",
+      "ota"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-02-14T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "vehicle_ota-014",
+    "standard_question": "VIP 内测 OTA 先锋体验计划报名",
+    "similar_questions": [
+      "如何抢先体验最新车机功能？",
+      "早鸟内测资格要求"
+    ],
+    "answer": "VIP 车主在 App 社区签署保密协议即可申请先锋体验包，需每版本提交至少 2 条反馈。",
+    "category": "vehicle.ota",
+    "source": "mysql_faq",
+    "tags": [
+      "vip",
+      "ota"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-09-12T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "vip"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "vehicle_ota-015",
+    "standard_question": "售后内部 ECU 强制刷写操作规范",
+    "similar_questions": [
+      "诊断仪手动刷机注意事项",
+      "SOP 固件恢复流程"
+    ],
+    "answer": "内部技师须连接诊断专网并外接 12V 稳压源（保持 13.8V），刷写全程严禁断电。",
+    "category": "vehicle.ota",
+    "source": "mysql_faq",
+    "tags": [
+      "internal",
+      "ecu"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-09-25T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "internal_agent"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "charging-001",
+    "standard_question": "电池日常充电 SOC 上限建议设为多少？",
+    "similar_questions": [
+      "日常通勤充到百分之多少合适？",
+      "怎么保护动力电池健康？"
+    ],
+    "answer": "三元锂电池日常建议设置 SOC 上限为 80% 至 90%，长途出行前可临时调至 100%。",
+    "category": "charging",
+    "source": "mysql_faq",
+    "tags": [
+      "soc",
+      "battery"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-08-12T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "charging-002",
+    "standard_question": "如何使用 V2L 车辆对外放电功能？",
+    "similar_questions": [
+      "露营怎么用汽车插电做饭？",
+      "外放电枪开启步骤"
+    ],
+    "answer": "插入原厂 V2L 放电枪并在车机能量页面开启对外放电，最大输出功率 3.3kW，SOC 低于 20% 自动保护停机。",
+    "category": "charging",
+    "source": "mysql_faq",
+    "tags": [
+      "v2l",
+      "charging"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-07-15T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "charging-003",
+    "standard_question": "BMS 提示动力电池温度过高怎么处理？",
+    "similar_questions": [
+      "快充时电池过热报警",
+      "夏季高温充电注意事项"
+    ],
+    "answer": "BMS 会自动限制充电功率并启动液冷散热；请勿立即暴晒停放，待电池温度降至 45 度以下恢复正常。",
+    "category": "charging",
+    "source": "mysql_faq",
+    "tags": [
+      "bms",
+      "battery"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-06-08T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "charging-004",
+    "standard_question": "家用充电桩免费安装额度包含哪些？",
+    "similar_questions": [
+      "家充桩包多少米线缆？",
+      "安装超出标准长度怎么收费？"
+    ],
+    "answer": "首任车主赠送 7kW 家充桩及 30 米标准线缆安装服务，超出部分按 45 元/米现场结算。",
+    "category": "charging",
+    "source": "mysql_faq",
+    "tags": [
+      "home_charger",
+      "charging"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-05-30T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "charging-005",
+    "standard_question": "超级充电站超时占位费怎么计算？",
+    "similar_questions": [
+      "充满不拔枪收多少钱？",
+      "超充占位费免除时间"
+    ],
+    "answer": "充电完成后享有 15 分钟免费驶离时间，超时按 2 元/分钟收取占位费，单次封顶 200 元。",
+    "category": "charging",
+    "source": "mysql_faq",
+    "tags": [
+      "supercharge",
+      "fee"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-08-22T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "charging-006",
+    "standard_question": "充电枪拔不下来如何应急解锁？",
+    "similar_questions": [
+      "充电口锁死怎么办？",
+      "拉线手动释放充电枪"
+    ],
+    "answer": "请先确认已结束订单并解锁车门；若仍卡滞，可打开后备箱侧盖拉动机械应急拉线解锁。",
+    "category": "charging",
+    "source": "mysql_faq",
+    "tags": [
+      "unlock",
+      "charging"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-04-18T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "charging-007",
+    "standard_question": "旧版冬季低温充电预热说明",
+    "similar_questions": [
+      "2024版电池预热怎么开？",
+      "冬天充电慢怎么办？"
+    ],
+    "answer": "2024 年版本需手动在中控空调界面打开电池加热，预计耗电 3% 至 5%。",
+    "category": "charging",
+    "source": "mysql_faq",
+    "tags": [
+      "winter",
+      "legacy"
+    ],
+    "priority": 60,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2024-01-20T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "legacy"
+    }
+  },
+  {
+    "id": "charging-008",
+    "standard_question": "新版导航自动电池预热策略",
+    "similar_questions": [
+      "如何让车辆到达超充站前自动预热？",
+      "2026冬季快充加速"
+    ],
+    "answer": "2026 年版本在导航目的地设为品牌超充站后会自动触发 BMS 预热，缩短快充时间约 25%。",
+    "category": "charging",
+    "source": "mysql_faq",
+    "tags": [
+      "winter",
+      "policy"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-10-15T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "charging-009",
+    "standard_question": "如何设置波谷电价预约充电？",
+    "similar_questions": [
+      "晚上十点自动开始慢充怎么设？",
+      "低谷时段充电计划"
+    ],
+    "answer": "在 App 能量管理中设置预约启动时间为 22:00 至次日 06:00，插枪后自动等待时段开始。",
+    "category": "charging",
+    "source": "mysql_faq",
+    "tags": [
+      "schedule",
+      "charging"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-03-11T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "charging-010",
+    "standard_question": "第三方充电桩扫码无法启动怎么办？",
+    "similar_questions": [
+      "国网桩通信握手失败",
+      "公共快充报错排查"
+    ],
+    "answer": "请重新插拔枪头确保卡扣听到咔哒声，核对 App 余额充足后重试，必要时更换相邻桩位。",
+    "category": "charging",
+    "source": "mysql_faq",
+    "tags": [
+      "third_party",
+      "charging"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-05-02T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "charging-011",
+    "standard_question": "家充桩如何共享给邻居或亲友使用？",
+    "similar_questions": [
+      "私桩共享授权设置",
+      "开启即插即充鉴权"
+    ],
+    "answer": "在桩主管理页面开启防盗刷白名单，输入对方车辆 VIN 后即可远程共享授权。",
+    "category": "charging",
+    "source": "mysql_faq",
+    "tags": [
+      "share",
+      "home_charger"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-06-12T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "charging-012",
+    "standard_question": "充电期间可以在车内开空调休息吗？",
+    "similar_questions": [
+      "快充时吹空调伤电池吗？",
+      "露营模式耗电情况"
+    ],
+    "answer": "完全可以，热管理系统会优先保障座舱空调与电池散热，建议快充时保持门窗关闭提高效率。",
+    "category": "charging",
+    "source": "mysql_faq",
+    "tags": [
+      "hvac",
+      "charging"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-07-08T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "charging-013",
+    "standard_question": "VIP 车主每年免费超充额度有多少？",
+    "similar_questions": [
+      "黑卡会员赠送多少度电？",
+      "年度充电权益清零时间"
+    ],
+    "answer": "VIP 车主每年享 1500 度免费品牌超充额度，当年 12 月 31 日 24:00 自动清零不结转。",
+    "category": "charging",
+    "source": "mysql_faq",
+    "tags": [
+      "vip",
+      "charging"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-09-05T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "vip"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "charging-014",
+    "standard_question": "内部充电桩故障派单判定 SOP",
+    "similar_questions": [
+      "坐席如何区分车端还是桩端故障？",
+      "超充故障免单权限"
+    ],
+    "answer": "后台核查 CP 电压与 BMS 报错码，确认桩端原因可给予单次 50 元以内充电券补偿。",
+    "category": "charging",
+    "source": "mysql_faq",
+    "tags": [
+      "internal",
+      "charging"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-09-22T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "internal_agent"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "charging-015",
+    "standard_question": "车辆长期停放超过 30 天怎么维护电池？",
+    "similar_questions": [
+      "出差一个月不怎么开车电量放多少？",
+      "久置防亏电指南"
+    ],
+    "answer": "建议保持 SOC 在 50% 至 60% 区间并关闭哨兵模式，每月连接慢充补充平衡一次。",
+    "category": "charging",
+    "source": "mysql_faq",
+    "tags": [
+      "storage",
+      "battery"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-02-28T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "orders_refund-001",
+    "standard_question": "配件商城订单 7 天无理由退货规则",
+    "similar_questions": [
+      "买了车载配件怎么退货？",
+      "签收几天内可以无理由退？"
+    ],
+    "answer": "自签收起 7 天内且商品完好未拆封可申请无理由退货，运费由买家承担，质检通过后 3 个工作日退款。",
+    "category": "orders_refund",
+    "source": "mysql_faq",
+    "tags": [
+      "refund",
+      "7day"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-08-10T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "orders_refund-002",
+    "standard_question": "配件订单超过 7 天发现质量问题怎么换货？",
+    "similar_questions": [
+      "商品签收15天内坏了怎么处理？",
+      "质量问题退换货期限"
+    ],
+    "answer": "签收 15 天内出现非人为质量故障支持免费换新或全额退款，寄回运费由平台承担并最高补贴 30 元。",
+    "category": "orders_refund",
+    "source": "mysql_faq",
+    "tags": [
+      "refund",
+      "15day"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-08-11T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "orders_refund-003",
+    "standard_question": "车辆定金支付后可以退还吗？",
+    "similar_questions": [
+      "锁单前大定和小定退款区别",
+      "下定后悔了怎么退钱？"
+    ],
+    "answer": "意向金（小定）在 7 天犹豫期内可随时全额退还；确认锁单转为大定后定金默认不可退。",
+    "category": "orders_refund",
+    "source": "mysql_faq",
+    "tags": [
+      "deposit",
+      "order"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-07-20T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "orders_refund-004",
+    "standard_question": "已发货订单可以修改收货地址吗？",
+    "similar_questions": [
+      "快递发出了想改派地址",
+      "拦截包裹流程"
+    ],
+    "answer": "订单出库后无法直接改址，请联系客服协助向快递网点申请转寄，可能产生 10 元以上转寄费。",
+    "category": "orders_refund",
+    "source": "mysql_faq",
+    "tags": [
+      "shipping",
+      "order"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-06-03T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "orders_refund-005",
+    "standard_question": "退款审核通过后多久到账？",
+    "similar_questions": [
+      "原路退回银行卡要几天？",
+      "微信支付宝退款延迟"
+    ],
+    "answer": "支付宝/微信支付一般 24 小时内到账，储蓄卡与信用卡需银行清算，预计 3 至 7 个工作日。",
+    "category": "orders_refund",
+    "source": "mysql_faq",
+    "tags": [
+      "refund",
+      "eta"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-05-19T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "orders_refund-006",
+    "standard_question": "定制化改装件支持退货吗？",
+    "similar_questions": [
+      "专属刺绣脚垫能退吗？",
+      "非标定制商品售后政策"
+    ],
+    "answer": "定制类商品（含刻字、指定车型色号）非质量问题不支持 7 天无理由退货。",
+    "category": "orders_refund",
+    "source": "mysql_faq",
+    "tags": [
+      "custom",
+      "refund"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-04-28T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "orders_refund-007",
+    "standard_question": "旧版商城满额包邮门槛说明",
+    "similar_questions": [
+      "2024年买多少包邮？",
+      "历史运费计算标准"
+    ],
+    "answer": "2024 年商城订单实付满 299 元包邮，偏远地区额外加收 20 元。",
+    "category": "orders_refund",
+    "source": "mysql_faq",
+    "tags": [
+      "shipping",
+      "legacy"
+    ],
+    "priority": 60,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2024-05-01T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "legacy"
+    }
+  },
+  {
+    "id": "orders_refund-008",
+    "standard_question": "新版商城运费与包邮政策",
+    "similar_questions": [
+      "现在商城买配件多少钱包邮？",
+      "2026最新运费规则"
+    ],
+    "answer": "2026 年起商城实付满 199 元全国包邮（大件充电桩除外），VIP 车主全年免运费。",
+    "category": "orders_refund",
+    "source": "mysql_faq",
+    "tags": [
+      "shipping",
+      "policy"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-10-08T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "orders_refund-009",
+    "standard_question": "收到商品少件或破损怎么理赔？",
+    "similar_questions": [
+      "快递箱压扁了里面的东西坏了",
+      "签收异常拍照要求"
+    ],
+    "answer": "请在签收 48 小时内上传外包装与破损照片至售后工单，我们将在 24 小时内安排补发。",
+    "category": "orders_refund",
+    "source": "mysql_faq",
+    "tags": [
+      "damage",
+      "order"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-07-02T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "orders_refund-010",
+    "standard_question": "使用积分抵扣的订单退款怎么算？",
+    "similar_questions": [
+      "退货后积分会退回来吗？",
+      "优惠券退款规则"
+    ],
+    "answer": "订单全额退款时实付现金与积分原路退回；若已过期优惠券则不再补发。",
+    "category": "orders_refund",
+    "source": "mysql_faq",
+    "tags": [
+      "points",
+      "refund"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-06-14T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "orders_refund-011",
+    "standard_question": "大件充电桩上门配送周期是多久？",
+    "similar_questions": [
+      "买了家充桩几天能送到？",
+      "物流偏远地区时效"
+    ],
+    "answer": "常规城市下单后 48 小时内发货，3 至 5 天送达；西北及海岛地区需 7 至 10 天。",
+    "category": "orders_refund",
+    "source": "mysql_faq",
+    "tags": [
+      "logistics",
+      "charger"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-03-22T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "orders_refund-012",
+    "standard_question": "未支付订单会自动取消吗？",
+    "similar_questions": [
+      "下单没付钱多久失效？",
+      "锁定库存时间"
+    ],
+    "answer": "常规商城订单保留库存 30 分钟，逾期自动关闭；抢购限量商品保留 15 分钟。",
+    "category": "orders_refund",
+    "source": "mysql_faq",
+    "tags": [
+      "timeout",
+      "order"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-05-07T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "orders_refund-013",
+    "standard_question": "如何申请退货上门取件？",
+    "similar_questions": [
+      "售后寄回可以叫快递上门吗？",
+      "取件时间预约"
+    ],
+    "answer": "提交退货审核通过后，在售后详情页选择上门取件并预约时间段，系统自动指派顺丰或京东。",
+    "category": "orders_refund",
+    "source": "mysql_faq",
+    "tags": [
+      "pickup",
+      "refund"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-08-03T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "orders_refund-014",
+    "standard_question": "VIP 客户极速退款额度标准",
+    "similar_questions": [
+      "黑卡会员退货不等质检先退款吗？",
+      "极速垫付条件"
+    ],
+    "answer": "VIP 车主单笔 1000 元以内退货订单在快递揽收扫描后即触发极速退款，无需等待仓库收货。",
+    "category": "orders_refund",
+    "source": "mysql_faq",
+    "tags": [
+      "vip",
+      "refund"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-09-14T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "vip"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "orders_refund-015",
+    "standard_question": "内部坐席异常拒收退件处理 SOP",
+    "similar_questions": [
+      "仓库收到空包裹怎么处置？",
+      "恶意退货风控流程"
+    ],
+    "answer": "须保留拆箱全程监控录像并在 24 小时内冻结退款单，升级至风险审核组复核。",
+    "category": "orders_refund",
+    "source": "mysql_faq",
+    "tags": [
+      "internal",
+      "refund"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-09-28T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "internal_agent"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "invoice_tax-001",
+    "standard_question": "如何申请开具电子增值税发票（FP）？",
+    "similar_questions": [
+      "在哪里开发票？",
+      "订单完成后开票入口"
+    ],
+    "answer": "在订单详情页点击申请开票，填写抬头与税号，电子普通发票将在 24 小时内发送至邮箱。",
+    "category": "invoice_tax",
+    "source": "mysql_faq",
+    "tags": [
+      "invoice",
+      "fp"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-08-14T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "invoice_tax-002",
+    "standard_question": "企业增值税专用发票开具条件是什么？",
+    "similar_questions": [
+      "专票需要提供哪些资料？",
+      "一般纳税人开票流程"
+    ],
+    "answer": "需提供企业名称、税号、注册地址、电话及开户行账号，审核后 3 个工作日内开具数电专票。",
+    "category": "invoice_tax",
+    "source": "mysql_faq",
+    "tags": [
+      "vat_special",
+      "invoice"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-07-12T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "invoice_tax-003",
+    "standard_question": "发票抬头或税号填错了怎么重开？",
+    "similar_questions": [
+      "开错发票能换开红冲吗？",
+      "修改电子发票信息"
+    ],
+    "answer": "订单完成后 180 天内支持在线申请一次换开，原发票自动红冲作废，新票于 48 小时内下发。",
+    "category": "invoice_tax",
+    "source": "mysql_faq",
+    "tags": [
+      "reissue",
+      "invoice"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-06-25T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "invoice_tax-004",
+    "standard_question": "充电订单可以合并开具一张发票吗？",
+    "similar_questions": [
+      "多笔超充账单怎么一起开票？",
+      "月度汇总开票步骤"
+    ],
+    "answer": "进入钱包-充电开票，勾选多笔已完成订单即可合并开具，单次最多合并 50 笔账单。",
+    "category": "invoice_tax",
+    "source": "mysql_faq",
+    "tags": [
+      "merge",
+      "invoice"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-07-28T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "invoice_tax-005",
+    "standard_question": "退款后已经开具的发票怎么处理？",
+    "similar_questions": [
+      "退货必须退回纸质发票吗？",
+      "红字确认单操作"
+    ],
+    "answer": "全额或部分退款时系统会自动对电子发票发起红冲；纸质专票需按税务要求协助确认红字信息表。",
+    "category": "invoice_tax",
+    "source": "mysql_faq",
+    "tags": [
+      "red_invoice",
+      "refund"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-05-16T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "invoice_tax-006",
+    "standard_question": "机动车销售统一发票丢失怎么办？",
+    "similar_questions": [
+      "购车发票联丢了能补办吗？",
+      "丢失车票证明办理"
+    ],
+    "answer": "统一发票不可重复开具，车主须联系交付中心出具记账联复印件并加盖发票专用章用于上牌存档。",
+    "category": "invoice_tax",
+    "source": "mysql_faq",
+    "tags": [
+      "vehicle_invoice",
+      "invoice"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-04-09T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "invoice_tax-007",
+    "standard_question": "旧版历史订单补开发票时限",
+    "similar_questions": [
+      "2024年订单还能补开吗？",
+      "历史开票期限"
+    ],
+    "answer": "2024 年规定仅支持补开 90 天内订单发票。",
+    "category": "invoice_tax",
+    "source": "mysql_faq",
+    "tags": [
+      "deadline",
+      "legacy"
+    ],
+    "priority": 60,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2024-04-01T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "legacy"
+    }
+  },
+  {
+    "id": "invoice_tax-008",
+    "standard_question": "新版订单补开发票最长时限",
+    "similar_questions": [
+      "去年的消费记录还能开发票吗？",
+      "2026开票有效期"
+    ],
+    "answer": "2026 年起支持在线补开 365 天内已结算订单的电子发票，超期需转人工财税审批。",
+    "category": "invoice_tax",
+    "source": "mysql_faq",
+    "tags": [
+      "deadline",
+      "policy"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-10-20T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "invoice_tax-009",
+    "standard_question": "月度自动扣费订阅如何查看账单明细？",
+    "similar_questions": [
+      "扣了 29 元会员费不知是啥",
+      "查询自动续费流水"
+    ],
+    "answer": "在钱包-账单明细中按月份筛选即可查看扣费项，并可一键关闭下期自动续费授权。",
+    "category": "invoice_tax",
+    "source": "mysql_faq",
+    "tags": [
+      "billing",
+      "subscription"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-06-11T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "invoice_tax-010",
+    "standard_question": "个人抬头发票可以报销吗？",
+    "similar_questions": [
+      "抬头写个人姓名能改成公司吗？",
+      "报销发票注意事项"
+    ],
+    "answer": "报销通常要求抬头为企业全称并填报纳税人识别号，若开成个人请在 180 天内申请换开。",
+    "category": "invoice_tax",
+    "source": "mysql_faq",
+    "tags": [
+      "reimburse",
+      "invoice"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-03-14T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "invoice_tax-011",
+    "standard_question": "超充占用费可以开具发票吗？",
+    "similar_questions": [
+      "超时占位费发票类目是什么？",
+      "占位费开票规则"
+    ],
+    "answer": "占位费属于停车管理服务费，可随充电订单合并或在占位账单详情页单独开票。",
+    "category": "invoice_tax",
+    "source": "mysql_faq",
+    "tags": [
+      "fee",
+      "invoice"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-05-29T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "invoice_tax-012",
+    "standard_question": "未收到开票邮件如何重新下载 PDF？",
+    "similar_questions": [
+      "电子发票邮件误删了",
+      "查看已开发票记录"
+    ],
+    "answer": "进入发票历史列表选择对应记录，点击预览或重新发送至邮箱，随时可下载 OFD/PDF 文件。",
+    "category": "invoice_tax",
+    "source": "mysql_faq",
+    "tags": [
+      "download",
+      "invoice"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-07-17T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "invoice_tax-013",
+    "standard_question": "购买延保服务如何开具发票？",
+    "similar_questions": [
+      "延保包发票税率是多少？",
+      "延保开票入口"
+    ],
+    "answer": "延保服务按 6% 现代服务业税率开具电子发票，支付成功 24 小时后开放申请。",
+    "category": "invoice_tax",
+    "source": "mysql_faq",
+    "tags": [
+      "warranty",
+      "invoice"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-04-22T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "invoice_tax-014",
+    "standard_question": "VIP 企业大客户定制月结账单说明",
+    "similar_questions": [
+      "车队客户如何对公月结开票？",
+      "VIP 集中结算政策"
+    ],
+    "answer": "VIP 车队客户享 T+15 月结账期，每月 5 日前推送对账单并在确认后统一开具数电专票。",
+    "category": "invoice_tax",
+    "source": "mysql_faq",
+    "tags": [
+      "vip",
+      "invoice"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-09-08T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "vip"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "invoice_tax-015",
+    "standard_question": "内部财税红冲超额审批 SOP",
+    "similar_questions": [
+      "单张金额超过 5 万元怎么红冲？",
+      "财税内部复核流程"
+    ],
+    "answer": "超过 5 万元发票红冲须经财税经理电子签批并留存客户盖章说明，严禁坐席直接操作。",
+    "category": "invoice_tax",
+    "source": "mysql_faq",
+    "tags": [
+      "internal",
+      "invoice"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-09-26T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "internal_agent"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "warranty_service-001",
+    "standard_question": "整车与三电系统质保期限是多少？",
+    "similar_questions": [
+      "电池电机电控保修几年？",
+      "整车质保公里数限制"
+    ],
+    "answer": "整车质保为 4 年或 10 万公里（先到为准），三电核心系统质保为 8 年或 16 万公里。",
+    "category": "warranty_service",
+    "source": "mysql_faq",
+    "tags": [
+      "warranty",
+      "battery"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-08-15T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "warranty_service-002",
+    "standard_question": "如何预约车辆定期保养？",
+    "similar_questions": [
+      "首保多少公里去做？",
+      "保养预约取消规则"
+    ],
+    "answer": "建议每 1 年或 2 万公里进行一次常规检查保养，可在 App 服务页提前预约并免费改期。",
+    "category": "warranty_service",
+    "source": "mysql_faq",
+    "tags": [
+      "maintenance",
+      "service"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-07-04T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "warranty_service-003",
+    "standard_question": "高速抛锚如何呼叫道路救援？",
+    "similar_questions": [
+      "车子半路坏了怎么叫拖车？",
+      "免费拖车距离是多少？"
+    ],
+    "answer": "拨打 400 救援热线或在 App 一键呼叫，非事故质保期内享受不限次 100 公里免费拖车服务。",
+    "category": "warranty_service",
+    "source": "mysql_faq",
+    "tags": [
+      "rescue",
+      "service"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-06-22T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "warranty_service-004",
+    "standard_question": "VIN 车架号在哪里查看？",
+    "similar_questions": [
+      "怎么找到车辆识别代码？",
+      "风挡玻璃车架号位置"
+    ],
+    "answer": "可在前挡风玻璃左下角、副驾驶 B 柱铭牌、行驶证或 App 车辆信息页面查看 17 位 VIN 码。",
+    "category": "warranty_service",
+    "source": "mysql_faq",
+    "tags": [
+      "vin",
+      "vehicle"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-05-14T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "warranty_service-005",
+    "standard_question": "二手过户后三电质保权益还在吗？",
+    "similar_questions": [
+      "首任车主终身质保能转让吗？",
+      "二手车保修计算"
+    ],
+    "answer": "标准 8 年/16 万公里三电质保随车走；首任车主专属终身质保权益在过户后自动终止。",
+    "category": "warranty_service",
+    "source": "mysql_faq",
+    "tags": [
+      "transfer",
+      "warranty"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-07-30T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "warranty_service-006",
+    "standard_question": "动力电池衰减到多少可以免费更换？",
+    "similar_questions": [
+      "电池健康度低于多少算故障？",
+      "SOH 免费换电标准"
+    ],
+    "answer": "在三电质保期内，经官方诊断仪检测电池健康度 SOH 低于 70% 的可免费维修或更换模组。",
+    "category": "warranty_service",
+    "source": "mysql_faq",
+    "tags": [
+      "soh",
+      "battery"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-08-06T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "warranty_service-007",
+    "standard_question": "旧版维修代步车发放标准",
+    "similar_questions": [
+      "2024年修车超过几天给代步车？",
+      "历史代步车规则"
+    ],
+    "answer": "2024 年规则为单次质保维修预计超过 72 小时才提供代步车或打车券。",
+    "category": "warranty_service",
+    "source": "mysql_faq",
+    "tags": [
+      "loaner",
+      "legacy"
+    ],
+    "priority": 60,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2024-06-15T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "legacy"
+    }
+  },
+  {
+    "id": "warranty_service-008",
+    "standard_question": "新版质保维修代步服务标准",
+    "similar_questions": [
+      "车在售后修多久有代步车？",
+      "2026维修出行补贴"
+    ],
+    "answer": "2026 年起质保维修超过 24 小时即提供官方代步车或每日 200 元打车出行补贴。",
+    "category": "warranty_service",
+    "source": "mysql_faq",
+    "tags": [
+      "loaner",
+      "policy"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-10-25T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "warranty_service-009",
+    "standard_question": "易损件（雨刮、刹车片、轮胎）保修多久？",
+    "similar_questions": [
+      "轮胎鼓包在质保范围吗？",
+      "消耗件保修周期"
+    ],
+    "answer": "雨刮片、空调滤芯等易损件质保为 6 个月或 1 万公里；外力撞击导致的轮胎破损不予保修。",
+    "category": "warranty_service",
+    "source": "mysql_faq",
+    "tags": [
+      "wear",
+      "warranty"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-04-16T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "warranty_service-010",
+    "standard_question": "私自改装悬架会影响整车质保吗？",
+    "similar_questions": [
+      "贴改色膜影响保修吗？",
+      "改装免责条款"
+    ],
+    "answer": "正规贴膜不影响保修；但私自改动高压线路、悬架或动力总成导致的关联故障不在质保内。",
+    "category": "warranty_service",
+    "source": "mysql_faq",
+    "tags": [
+      "mod",
+      "warranty"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-05-26T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "warranty_service-011",
+    "standard_question": "如何查询车辆官方维修保养历史记录？",
+    "similar_questions": [
+      "下载过往进店检修工单",
+      "维保记录电子档案"
+    ],
+    "answer": "进入 App 服务-维保记录即可按时间查看所有官方服务中心工单、备件与技师签名。",
+    "category": "warranty_service",
+    "source": "mysql_faq",
+    "tags": [
+      "history",
+      "service"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-03-08T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "warranty_service-012",
+    "standard_question": "玻璃被石子崩裂可以修补还是换整块？",
+    "similar_questions": [
+      "前挡风玻璃裂痕怎么处理？",
+      "玻璃险理赔指引"
+    ],
+    "answer": "直径小于 2 厘米且不在主视线区的裂点可尝试修复（约 300 元）；超过则建议整块更换。",
+    "category": "warranty_service",
+    "source": "mysql_faq",
+    "tags": [
+      "glass",
+      "service"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-06-05T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "warranty_service-013",
+    "standard_question": "上门取送车服务怎么收费？",
+    "similar_questions": [
+      "没时间去保养能叫人来取车吗？",
+      "代驾取送范围"
+    ],
+    "answer": "门店半径 30 公里内质保保养享免费单程取送，超出距离按每公里 4 元收取。",
+    "category": "warranty_service",
+    "source": "mysql_faq",
+    "tags": [
+      "valet",
+      "service"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-07-14T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "warranty_service-014",
+    "standard_question": "VIP 车主异地维修高星酒店补贴",
+    "similar_questions": [
+      "黑卡会员外地坏车有住宿报销吗？",
+      "VIP 救援升级权益"
+    ],
+    "answer": "VIP 车主距常住地超过 150 公里遇质保故障，可报销最高 3 晚酒店（每晚 600 元封顶）。",
+    "category": "warranty_service",
+    "source": "mysql_faq",
+    "tags": [
+      "vip",
+      "rescue"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-09-16T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "vip"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "warranty_service-015",
+    "standard_question": "内部疑难故障升级飞检 SOP",
+    "similar_questions": [
+      "三次返修未解决怎么处理？",
+      "重大客诉升级路径"
+    ],
+    "answer": "同一故障返修达 2 次须在 4 小时内提报区域技术总监并启动总部飞检专家远程诊断。",
+    "category": "warranty_service",
+    "source": "mysql_faq",
+    "tags": [
+      "internal",
+      "escalation"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-09-29T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "internal_agent"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "membership-001",
+    "standard_question": "如何获取和查询账户积分？",
+    "similar_questions": [
+      "积分怎么赚取？",
+      "在哪里看积分明细？"
+    ],
+    "answer": "签到、邀请好友购车及参与社区活动均可获得积分，在 App 我的-积分中心实时查询。",
+    "category": "membership",
+    "source": "mysql_faq",
+    "tags": [
+      "points",
+      "membership"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-08-02T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "membership-002",
+    "standard_question": "账户积分有有效期吗？",
+    "similar_questions": [
+      "积分什么时候会过期清零？",
+      "如何查看快过期的积分？"
+    ],
+    "answer": "活动与购物积分自发放日起有效期为 24 个月，每年 12 月末会通过消息提醒即将过期余额。",
+    "category": "membership",
+    "source": "mysql_faq",
+    "tags": [
+      "expire",
+      "points"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-06-18T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "membership-003",
+    "standard_question": "积分可以转赠给其他用户吗？",
+    "similar_questions": [
+      "把我的积分送给朋友",
+      "积分兑换商城规则"
+    ],
+    "answer": "个人积分仅限本账户兑换商城好礼或抵扣保养费，不支持跨账号转账或提现。",
+    "category": "membership",
+    "source": "mysql_faq",
+    "tags": [
+      "transfer",
+      "points"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-05-09T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "membership-004",
+    "standard_question": "会员等级如何晋升与保级？",
+    "similar_questions": [
+      "成长值怎么积累？",
+      "VIP 黑卡升级门槛"
+    ],
+    "answer": "年度成长值达 2000 升级银卡，6000 升级金卡，15000 升级黑卡 VIP，等级有效期 12 个月。",
+    "category": "membership",
+    "source": "mysql_faq",
+    "tags": [
+      "tier",
+      "membership"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-07-26T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "membership-005",
+    "standard_question": "邀请好友试驾或购车有哪些奖励？",
+    "similar_questions": [
+      "老带新推荐奖励怎么领？",
+      "推荐码填写时限"
+    ],
+    "answer": "好友通过您的专属链接完成大定交付，推荐人可获 5000 积分，受邀人获 2000 积分。",
+    "category": "membership",
+    "source": "mysql_faq",
+    "tags": [
+      "referral",
+      "membership"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-08-09T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "membership-006",
+    "standard_question": "旧版会员生日礼遇说明",
+    "similar_questions": [
+      "2024年生日送什么？",
+      "历史会员生日券规则"
+    ],
+    "answer": "2024 年金卡会员生日赠送单张 50 元无门槛商城券。",
+    "category": "membership",
+    "source": "mysql_faq",
+    "tags": [
+      "birthday",
+      "legacy"
+    ],
+    "priority": 60,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2024-03-19T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "legacy"
+    }
+  },
+  {
+    "id": "membership-007",
+    "standard_question": "新版会员生日专属权益",
+    "similar_questions": [
+      "会员过生日有哪些优惠？",
+      "2026生日礼包领取"
+    ],
+    "answer": "2026 年起金卡及以上会员生日当月可领取 100 元商城券与 2 张免费超充抵扣券。",
+    "category": "membership",
+    "source": "mysql_faq",
+    "tags": [
+      "birthday",
+      "policy"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-10-12T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "membership-008",
+    "standard_question": "付费权益包购买后可以取消续费吗？",
+    "similar_questions": [
+      "怎么关闭每月自动扣款会员？",
+      "关闭连续包月步骤"
+    ],
+    "answer": "在 App 订阅管理中选择关闭自动续费即可，已生效的当前周期权益保留至到期日。",
+    "category": "membership",
+    "source": "mysql_faq",
+    "tags": [
+      "cancel",
+      "subscription"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-06-27T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "membership-009",
+    "standard_question": "积分兑换商城订单多久发货？",
+    "similar_questions": [
+      "兑换的咖啡杯什么时候寄出？",
+      "虚拟券兑换到账时间"
+    ],
+    "answer": "实物礼品在兑换后 72 小时内发出；虚拟权益券通常 5 分钟内自动发至卡包。",
+    "category": "membership",
+    "source": "mysql_faq",
+    "tags": [
+      "redeem",
+      "points"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-04-30T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "membership-010",
+    "standard_question": "如何参与社区精华帖评奖？",
+    "similar_questions": [
+      "怎么申请车友会活动主办？",
+      "社区原创内容激励"
+    ],
+    "answer": "发布的用车攻略获点赞超过 100 且经编辑推荐为精华帖，即可获得 500 积分奖励。",
+    "category": "membership",
+    "source": "mysql_faq",
+    "tags": [
+      "community",
+      "points"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-03-25T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "membership-011",
+    "standard_question": "会员优惠券可以叠加使用吗？",
+    "similar_questions": [
+      "两张满减券能不能一起用？",
+      "券和积分同时抵扣"
+    ],
+    "answer": "单笔订单限用 1 张商品优惠券，但可与账户积分抵扣同时生效（最高抵扣订单总额 50%）。",
+    "category": "membership",
+    "source": "mysql_faq",
+    "tags": [
+      "coupon",
+      "membership"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-05-15T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "membership-012",
+    "standard_question": "账户成长值扣除规则有哪些？",
+    "similar_questions": [
+      "退货后成长值会扣回吗？",
+      "违规禁言扣分说明"
+    ],
+    "answer": "发生订单退款或违规发帖时，系统将按对应消费金额或处罚标准扣回成长值。",
+    "category": "membership",
+    "source": "mysql_faq",
+    "tags": [
+      "growth",
+      "membership"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-07-06T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "membership-013",
+    "standard_question": "VIP 机场贵宾厅权益预约方式",
+    "similar_questions": [
+      "黑卡会员怎么进机场休息室？",
+      "贵宾厅免费次数"
+    ],
+    "answer": "黑卡 VIP 年度享 6 次机场贵宾厅使用权，需提前 24 小时在权益页生成核销二维码。",
+    "category": "membership",
+    "source": "mysql_faq",
+    "tags": [
+      "vip",
+      "lounge"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-09-11T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "vip"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "membership-014",
+    "standard_question": "内部积分补发审批上限 SOP",
+    "similar_questions": [
+      "坐席最多能补偿多少积分？",
+      "客诉安抚积分权限"
+    ],
+    "answer": "一线坐席单案最高可补发 300 积分，超过 300 积分须提交值班主管审批。",
+    "category": "membership",
+    "source": "mysql_faq",
+    "tags": [
+      "internal",
+      "points"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-09-24T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "internal_agent"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "membership-015",
+    "standard_question": "车主俱乐部年度线下聚会怎么报名？",
+    "similar_questions": [
+      "如何加入本地车友群？",
+      "线下试驾活动报名入口"
+    ],
+    "answer": "在 App 活动频道选择所在城市即可报名，部分限量名额需缴纳 50 元诚意金签到退还。",
+    "category": "membership",
+    "source": "mysql_faq",
+    "tags": [
+      "club",
+      "membership"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-02-20T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "app_bluetooth_key-001",
+    "standard_question": "如何激活 BLE 低功耗蓝牙手机钥匙？",
+    "similar_questions": [
+      "手机靠近解锁怎么设置？",
+      "BLE 数字钥匙绑定步骤"
+    ],
+    "answer": "确保手机蓝牙与定位权限常开，站在车旁 2 米内打开 App 钥匙管理页点击激活并按提示配对。",
+    "category": "app_bluetooth_key",
+    "source": "mysql_faq",
+    "tags": [
+      "ble",
+      "key"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-08-19T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "app_bluetooth_key-002",
+    "standard_question": "NFC 卡片钥匙刷卡无反应怎么办？",
+    "similar_questions": [
+      "实体 NFC 卡打不开车门",
+      "卡片感应区在哪里？"
+    ],
+    "answer": "请将 NFC 卡片平贴主驾 B 柱感应标识停留 2 秒；若仍无效请检查手机壳磁吸干扰或重新激活卡片。",
+    "category": "app_bluetooth_key",
+    "source": "mysql_faq",
+    "tags": [
+      "nfc",
+      "key"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-07-23T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "app_bluetooth_key-003",
+    "standard_question": "蓝牙钥匙走到车旁不自动解锁怎么办？",
+    "similar_questions": [
+      "手机靠近车门没反应排查",
+      "App 后台被杀掉怎么解决？"
+    ],
+    "answer": "请将 App 加入系统电池优化白名单并允许后台定位，防止手机休眠断开蓝牙连接。",
+    "category": "app_bluetooth_key",
+    "source": "mysql_faq",
+    "tags": [
+      "ble",
+      "troubleshoot"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-06-30T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "app_bluetooth_key-004",
+    "standard_question": "最多可以绑定多少张 NFC 卡片钥匙？",
+    "similar_questions": [
+      "副驾驶和家人能各拿一张卡吗？",
+      "补办 NFC 卡片价格"
+    ],
+    "answer": "单车最多同时绑定 4 张 NFC 实体卡片钥匙，补办每张费用约 120 元并需注销旧卡。",
+    "category": "app_bluetooth_key",
+    "source": "mysql_faq",
+    "tags": [
+      "nfc",
+      "limit"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-05-22T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "app_bluetooth_key-005",
+    "standard_question": "远程授权临时电子钥匙给朋友怎么操作？",
+    "similar_questions": [
+      "代驾或朋友借车怎么发钥匙？",
+      "电子钥匙限时分享"
+    ],
+    "answer": "在钥匙管理-临时授权中输入对方手机号并设定有效时段（最长 7 天），可随时一键收回。",
+    "category": "app_bluetooth_key",
+    "source": "mysql_faq",
+    "tags": [
+      "share",
+      "key"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-07-09T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "app_bluetooth_key-006",
+    "standard_question": "手机没电关机了还能开车吗？",
+    "similar_questions": [
+      "应急开门方案有哪些？",
+      "支持 NFC 离线刷卡吗？"
+    ],
+    "answer": "支持 Apple Wallet 或安卓超级门禁卡的机型在关机 5 小时内仍可刷 NFC 解锁；建议常备一张实体卡。",
+    "category": "app_bluetooth_key",
+    "source": "mysql_faq",
+    "tags": [
+      "nfc",
+      "emergency"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-06-16T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "app_bluetooth_key-007",
+    "standard_question": "旧版苹果手表数字钥匙说明",
+    "similar_questions": [
+      "2024年手表能解锁车辆吗？",
+      "历史 Watch 钥匙功能"
+    ],
+    "answer": "2024 年仅支持通过手表 App 远程点按解锁，不支持靠近自动感应。",
+    "category": "app_bluetooth_key",
+    "source": "mysql_faq",
+    "tags": [
+      "watch",
+      "legacy"
+    ],
+    "priority": 60,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2024-07-01T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "legacy"
+    }
+  },
+  {
+    "id": "app_bluetooth_key-008",
+    "standard_question": "新版手表 NFC 与蓝牙联动钥匙",
+    "similar_questions": [
+      "Apple Watch 靠近车门自动解锁怎么开？",
+      "2026穿戴设备钥匙"
+    ],
+    "answer": "2026 年版本支持在 Watch Wallet 添加车钥匙，抬腕靠近 B 柱即可秒开并启动车辆。",
+    "category": "app_bluetooth_key",
+    "source": "mysql_faq",
+    "tags": [
+      "watch",
+      "policy"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-10-30T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "app_bluetooth_key-009",
+    "standard_question": "NFC 卡片钥匙丢失后如何挂失？",
+    "similar_questions": [
+      "车卡丢了怕别人开走怎么办？",
+      "立即禁用丢失的卡片"
+    ],
+    "answer": "在 App 钥匙管理中找到对应卡片点击挂失冻结，系统通过云端指令在 1 分钟内失效该卡权限。",
+    "category": "app_bluetooth_key",
+    "source": "mysql_faq",
+    "tags": [
+      "lost",
+      "nfc"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-04-25T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "app_bluetooth_key-010",
+    "standard_question": "更换新手机后蓝牙钥匙需要重绑吗？",
+    "similar_questions": [
+      "换了 iPhone 怎么迁移车钥匙？",
+      "旧手机数字钥匙清理"
+    ],
+    "answer": "需要。在新手机登录账号后重新激活 BLE 蓝牙钥匙，并手动删除旧设备避免占用配额。",
+    "category": "app_bluetooth_key",
+    "source": "mysql_faq",
+    "tags": [
+      "migrate",
+      "ble"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-05-04T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "app_bluetooth_key-011",
+    "standard_question": "离车自动落锁距离可以调节吗？",
+    "similar_questions": [
+      "走开多远车子会自动锁门？",
+      "避免在家楼下反复解锁"
+    ],
+    "answer": "可在车机门锁设置中选择标准（约 3 米）或较近（约 1.5 米）挡位，并支持在家地址静音闭锁。",
+    "category": "app_bluetooth_key",
+    "source": "mysql_faq",
+    "tags": [
+      "autolock",
+      "ble"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-08-04T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "app_bluetooth_key-012",
+    "standard_question": "远程开空调提示网络指令超时怎么办？",
+    "similar_questions": [
+      "App 遥控启动空调失败",
+      "地下车库信号弱排查"
+    ],
+    "answer": "可能是地库蜂窝网络弱导致指令未达，请等待 30 秒后刷新车辆状态重试。",
+    "category": "app_bluetooth_key",
+    "source": "mysql_faq",
+    "tags": [
+      "remote",
+      "app"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-03-16T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "app_bluetooth_key-013",
+    "standard_question": "如何在 App 中开启哨兵模式告警推送？",
+    "similar_questions": [
+      "停车有人碰车手机能收到提醒吗？",
+      "哨兵视频查看路径"
+    ],
+    "answer": "在车辆安全中开启哨兵模式及高危事件推送，异常震动时会自动录制 60 秒视频至云端回放。",
+    "category": "app_bluetooth_key",
+    "source": "mysql_faq",
+    "tags": [
+      "sentry",
+      "app"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-07-11T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "public"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "app_bluetooth_key-014",
+    "standard_question": "VIP 车主代客泊车专属临时权限",
+    "similar_questions": [
+      "黑卡会员代泊时怎么隐藏隐私记录？",
+      "VIP 限速代客模式"
+    ],
+    "answer": "开启 VIP 代客模式后自动隐藏导航历史与通讯录，并限制车速不超过 40km/h。",
+    "category": "app_bluetooth_key",
+    "source": "mysql_faq",
+    "tags": [
+      "vip",
+      "key"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-09-17T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "vip"
+      ],
+      "policy_status": "current"
+    }
+  },
+  {
+    "id": "app_bluetooth_key-015",
+    "standard_question": "内部钥匙模块重置核验 SOP",
+    "similar_questions": [
+      "售后如何帮失联车主清零钥匙？",
+      "防盗安全核验步骤"
+    ],
+    "answer": "须同时核验行驶证原件、车主身份证并由区域安全专员审批后方可执行钥匙模块清零。",
+    "category": "app_bluetooth_key",
+    "source": "mysql_faq",
+    "tags": [
+      "internal",
+      "key"
+    ],
+    "priority": 100,
+    "language": "zh",
+    "tenant": "demo",
+    "updated_at": "2026-09-30T00:00:00+00:00",
+    "metadata": {
+      "acl_groups": [
+        "internal_agent"
+      ],
+      "policy_status": "current"
+    }
+  }
+]

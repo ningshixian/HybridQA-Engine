@@ -12,6 +12,7 @@ class ChatRequest(BaseModel):
     top_k: int = Field(default=5, ge=1, le=50)
     mode: str = Field(default="hybrid", pattern="^(semantic|bm25|hybrid)$")
     filters: dict[str, Any] | None = None
+    acl_groups: list[str] | None = None
     use_cache: bool = True
     use_rerank: bool = True
 
@@ -46,6 +47,12 @@ class ChatResponse(BaseModel):
     escalation_reason: str | None = None
     guardrail_triggered: bool = False
     guardrail_reason: str | None = None
+    faithfulness_score: float = 1.0
+    unsupported_spans: list[str] = Field(default_factory=list)
+    faithfulness_backend: str = "none"
+    cache_hit: bool = False
+    cache_type: str = "none"
+    trace_id: str | None = None
     degraded: bool = False
     degraded_reasons: list[str] = Field(default_factory=list)
     stage_latencies_ms: dict[str, float] = Field(default_factory=dict)

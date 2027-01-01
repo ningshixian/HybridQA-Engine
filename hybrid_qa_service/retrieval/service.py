@@ -16,7 +16,13 @@ from hybrid_qa_service.core.text import normalize_query
 from hybrid_qa_service.retrieval.bm25_index import BM25MicroBatchIndexer
 from hybrid_qa_service.retrieval.cache import QueryCache
 from hybrid_qa_service.retrieval.dense_index import DenseFaissIndex
-from hybrid_qa_service.retrieval.filters import pre_filter, priority_rule_filter, validity_filter
+from hybrid_qa_service.retrieval.filters import (
+    acl_filter,
+    pre_filter,
+    priority_rule_filter,
+    time_decay_filter,
+    validity_filter,
+)
 from hybrid_qa_service.retrieval.fusion import (
     FusionStrategy,
     apply_rerank_scores,
@@ -48,6 +54,10 @@ class HybridIndexRegistry:
             local_files_only=settings.training.local_files_only,
             use_whitening=settings.training.use_whitening,
             embedding_dim=settings.training.embedding_dim,
+            backend=settings.training.backend,
+            remote_base_url=settings.training.remote_base_url,
+            remote_api_key=settings.training.remote_api_key,
+            remote_timeout_seconds=settings.training.remote_timeout_seconds,
         )
         self.dense = DenseFaissIndex(
             self.vector_processor,
@@ -259,6 +269,10 @@ class RetrievalService:
             settings.rerank.cross_encoder_model,
             allow_hash_fallback=settings.rerank.allow_hash_fallback,
             local_files_only=settings.rerank.local_files_only,
+            backend=settings.rerank.backend,
+            remote_base_url=settings.rerank.remote_base_url,
+            remote_api_key=settings.rerank.remote_api_key,
+            remote_timeout_seconds=settings.rerank.remote_timeout_seconds,
         )
         self.llm_reranker = (
             LLMRerankerAdapter(
@@ -319,13 +333,20 @@ class RetrievalService:
         top_k: int,
         mode: SearchMode,
         filters: dict[str, Any] | None,
+        acl_groups: list[str] | None,
         use_rerank: bool,
         debug: bool,
     ) -> dict[str, Any]:
-        hits = priority_rule_filter(
-            validity_filter(pre_filter(hits, filters)),
-            self.settings.rules.source_priority,
-        )
+        filtered_hits = validity_filter(pre_filter(hits, filters))
+        if self.settings.retrieval.enforce_acl:
+            filtered_hits = acl_filter(filtered_hits, acl_groups)
+        hits = priority_rule_filter(filtered_hits, self.settings.rules.source_priority)
+        if self.settings.retrieval.time_decay_enabled:
+            hits = time_decay_filter(
+                hits,
+                half_life_days=self.settings.retrieval.time_decay_half_life_days,
+                weight=self.settings.retrieval.time_decay_weight,
+            )
         rerank_k = self.settings.retrieval.rerank_candidates
         if use_rerank and hits[:rerank_k]:
             active_reranker = self.llm_reranker or self.cross_encoder
@@ -369,6 +390,7 @@ class RetrievalService:
         top_k: int,
         mode: SearchMode,
         filters: dict[str, Any] | None = None,
+        acl_groups: list[str] | None = None,
         use_cache: bool = True,
         use_rerank: bool = True,
         debug: bool = False,
@@ -378,7 +400,7 @@ class RetrievalService:
         normalized_query = normalize_query(query)
         tenant = str((filters or {}).get("tenant", self.settings.rules.default_tenant))
         language = str((filters or {}).get("language", self.settings.rules.default_language))
-        cache_key = self.cache.key_for(normalized_query, filters, tenant, language)
+        cache_key = self.cache.key_for(normalized_query, filters, tenant, language, acl_groups=acl_groups)
         if use_cache:
             cached = self.cache.get(cache_key, self.registry.current_version)
             if cached:
@@ -394,6 +416,7 @@ class RetrievalService:
             top_k=top_k,
             mode=mode,
             filters=filters,
+            acl_groups=acl_groups,
             use_rerank=use_rerank,
             debug=debug,
         )
@@ -409,6 +432,7 @@ class RetrievalService:
         top_k: int,
         mode: SearchMode = SearchMode.HYBRID,
         filters: dict[str, Any] | None = None,
+        acl_groups: list[str] | None = None,
         use_rerank: bool = True,
         debug: bool = False,
     ) -> dict[str, Any]:
@@ -420,6 +444,7 @@ class RetrievalService:
                 top_k=top_k,
                 mode=mode,
                 filters=filters,
+                acl_groups=acl_groups,
                 use_cache=False,
                 use_rerank=use_rerank,
                 debug=debug,
@@ -448,6 +473,7 @@ class RetrievalService:
             top_k=top_k,
             mode=mode,
             filters=filters,
+            acl_groups=acl_groups,
             use_rerank=use_rerank,
             debug=debug,
         )

@@ -10,6 +10,7 @@ class SearchRequest(BaseModel):
     top_k: int = Field(default=5, ge=1, le=50)
     mode: str = Field(default="hybrid", pattern="^(semantic|bm25|hybrid)$")
     filters: dict[str, Any] | None = None
+    acl_groups: list[str] | None = None
     use_cache: bool = True
     use_rerank: bool = True
     debug: bool = False

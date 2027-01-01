@@ -106,10 +106,18 @@ class RetrievalSection(BaseModel):
     quantized_oversample_factor: int = 3
     shadow_version: str | None = None
     shadow_traffic_ratio: float = 0.0
+    time_decay_enabled: bool = False
+    time_decay_half_life_days: float = 180.0
+    time_decay_weight: float = 0.08
+    enforce_acl: bool = True
 
 
 class RerankSection(BaseModel):
     cross_encoder_model: str
+    backend: Literal["local", "infinity", "tei"] = "local"
+    remote_base_url: str = ""
+    remote_api_key: str = ""
+    remote_timeout_seconds: float = 5.0
     allow_hash_fallback: bool = True
     local_files_only: bool = True
     enable_llm: bool = False
@@ -128,6 +136,10 @@ class ETLSection(BaseModel):
 
 class TrainingSection(BaseModel):
     encoder_model_name: str
+    backend: Literal["local", "infinity", "tei"] = "local"
+    remote_base_url: str = ""
+    remote_api_key: str = ""
+    remote_timeout_seconds: float = 5.0
     allow_hash_fallback: bool = True
     local_files_only: bool = True
     use_whitening: bool = False
@@ -187,6 +199,28 @@ class GenerationSection(BaseModel):
     llm_model: str = ""
     llm_timeout_seconds: float = 8.0
     forbidden_terms: list[str] = Field(default_factory=list)
+    faithfulness_enabled: bool = True
+    faithfulness_backend: Literal["heuristic_nli", "lettucedetect", "llm_judge"] = "heuristic_nli"
+    faithfulness_min_score: float = 0.60
+    enforce_faithfulness: bool = True
+    lettucedetect_model: str = "KRLabsOrg/lettucedect-base-modernbert-en-v1"
+    allow_verifier_fallback: bool = True
+
+
+class SemanticCacheSection(BaseModel):
+    enabled: bool = True
+    similarity_threshold: float = 0.94
+    max_entries: int = 512
+    ttl_seconds: int = 300
+    require_numeric_parity: bool = True
+
+
+class ObservabilitySection(BaseModel):
+    tracing_enabled: bool = True
+    otel_enabled: bool = False
+    otlp_endpoint: str = ""
+    service_name: str = "hybrid-qa-engine"
+    in_memory_max_traces: int = 200
 
 
 class Settings(BaseModel):
@@ -206,6 +240,8 @@ class Settings(BaseModel):
     conversation: ConversationSection = Field(default_factory=ConversationSection)
     rewriting: RewritingSection = Field(default_factory=RewritingSection)
     generation: GenerationSection = Field(default_factory=GenerationSection)
+    semantic_cache: SemanticCacheSection = Field(default_factory=SemanticCacheSection)
+    observability: ObservabilitySection = Field(default_factory=ObservabilitySection)
 
     @property
     def root_dir(self) -> Path:

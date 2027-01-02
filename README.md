@@ -2,6 +2,15 @@
 > 教程与演进叙事见 [dialogue-chatbot-tutorial](https://github.com/ningshixian/dialogue-chatbot-tutorial)；前身项目 ai_semantic-retrieval-framework / UNIQA / fastapi-semantic-retrieval 已归档，设计已被本仓吸收。
 > 指标口径：下文 Recall@5=0.9200 / MRR@10=0.9105 为 120 条语料 × 200 条分层查询的开源复现自测（bge-m3 + bge-reranker-v2-m3），与生产环境指标为不同评测集、不同定义，不可直接对比。
 
+## English Summary
+
+HybridQA-Engine is a controllable QA engine for enterprise customer-service FAQ knowledge bases, built on hybrid retrieval (dense + BM25, weighted RRF) with reranking.
+Key features: calibrated out-of-scope rejection, low-confidence handoff to humans, prompt-injection guardrails, forced citations, dual-index grey release with rollback, and an offline evaluation loop.
+In customer service a wrong answer costs more than no answer, so this project optimizes for controllability, not just answerability.
+Try it with zero middleware (SQLite + in-memory event bus + bundled demo data): `bash scripts/demo.sh`, then `curl -s http://127.0.0.1:8080/health`.
+Evaluation methodology and reproducible results: see [docs/EVALUATION.md](docs/EVALUATION.md).
+Licensed under Apache-2.0.
+
 # HybridQA-Engine
 
 面向企业客服与 FAQ 知识库场景的**生产级混合检索与可控问答引擎**。系统在扎实的数据同步与双路混合检索底座之上，补齐了**毫秒级级联语义路由（含概率校准与拒识）、多轮会话与条件式 Query 改写、防注入隔离与低置信度转人工护栏、双索引灰度回滚以及离线评测与垂域微调闭环**；既可独立对外提供 `/v1/search` 与 `/v1/chat` 服务，也可作为底层知识问答引擎接入上层客服 Agent 系统（如 `Intelligent_Customer_Agent`）。
